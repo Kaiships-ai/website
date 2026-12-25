@@ -51,7 +51,9 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) visible.add(e.target);
+          // A sliver of a button is not usable: it counts from 60% visible.
+          const on = e.target.hasAttribute("data-buy") ? e.intersectionRatio >= 0.6 : e.isIntersecting;
+          if (on) visible.add(e.target);
           else visible.delete(e.target);
         }
         const buyOnScreen = [...visible].some((el) => el.hasAttribute("data-buy"));
@@ -59,7 +61,7 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
         setBar(visible.size === 0);
       },
       // Ignore the strip under the nav itself.
-      { rootMargin: "-68px 0px 0px 0px" },
+      { rootMargin: "-68px 0px 0px 0px", threshold: [0, 0.6] },
     );
     document.querySelectorAll("main [data-buy], main [data-bar-off]").forEach((el) => io.observe(el));
 
