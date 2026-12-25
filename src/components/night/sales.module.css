@@ -287,7 +287,7 @@ a.bigBuy::after {
     display: none;
   }
   .stage {
-    --v: clamp(270px, calc(100svh - 406px), 640px);
+    --v: clamp(250px, calc(100svh - 414px), 640px);
   }
   .cmd {
     min-height: 40px;
@@ -318,6 +318,7 @@ a.bigBuy::after {
     font-size: 20px;
   }
   .buy p {
+    font-size: 14px;
     margin-top: 10px;
   }
 }
@@ -411,6 +412,12 @@ a.barBuy {
   font: 800 clamp(120px, 13vw, 176px) / 0.86 var(--display);
   letter-spacing: -0.06em;
   color: var(--ink-hi);
+}
+.price small {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 .versus {
   display: grid;
@@ -670,7 +677,7 @@ a.barBuy {
 .controls button:active {
   transform: scale(0.94);
 }
-.controls button:disabled {
+.controls button[aria-disabled="true"] {
   opacity: 0.35;
   cursor: default;
 }

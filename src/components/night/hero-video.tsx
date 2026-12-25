@@ -40,10 +40,11 @@ export function HeroVideo() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || conn?.saveData;
     if (still) wants.current = false;
     const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) el.pause();
+      // Under half visible, the style gallery may play instead: one video at a time.
+      if (e.intersectionRatio < 0.5) el.pause();
       else if (wants.current) play();
       else setState("stopped");
-    });
+    }, { threshold: 0.5 });
     io.observe(el);
     return () => io.disconnect();
   }, []);

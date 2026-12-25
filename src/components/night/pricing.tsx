@@ -25,7 +25,7 @@ export function Pricing() {
           <div className={v.offer}>
             <h3>{p.plan}</h3>
             <p className={v.price}>
-              <b>{studio.price}</b> once
+              <b>{studio.price}</b> once <small>{p.plus}</small>
             </p>
             <ul className={v.versus}>
               {p.insteadOf.map((x) => (

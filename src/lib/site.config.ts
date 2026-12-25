@@ -10,7 +10,7 @@ export const siteConfig = {
   // kaiships.ai has no DNS yet (checked 2026-10-02); the live site is the Vercel URL.
   url: "https://kai-ships-ai-website.vercel.app",
   tagline: "Make viral-style videos with AI, from one line.",
-  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once. No video in 7 days? Refund.",
+  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once. Can't make a video in 7 days? Refund.",
   keyword: "PACK",
 
   socials: {
@@ -35,8 +35,8 @@ export const siteConfig = {
     // The second sentence is for wide screens; phones give its room to the video.
     sub: ["No camera. No face. No editing.", "Type one line and Claude Code makes the video on your own computer."],
     // Under the buttons. The refund always keeps its condition (see the terms).
-    buyNote: "One payment. No video in 7\u00a0days?\u00a0Refund.",
-    runsOn: "Mac or Linux",
+    buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0video\u00a0in\u00a07\u00a0days?\u00a0Refund.",
+    runsOn: "Needs Claude Code · Mac or Linux",
     // The video in the first screen: a light, silent copy of monday.mp4.
     hero: {
       video: "/pack/monday-dm.mp4",
@@ -90,6 +90,7 @@ export const siteConfig = {
       title: "I sell the shovel.",
       lead: "Everyone is digging for views with AI. I can't promise you gold. I can sell you a good shovel for $10.",
       plan: "Kaiships Reel Pack",
+      plus: "plus your Claude plan",
       refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
         { t: "/reel", d: "1 line in, one 13-second video out" },
