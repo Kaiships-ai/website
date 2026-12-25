@@ -16,7 +16,7 @@ const font = (file: string) => fs.readFileSync(path.join(root, "src/assets/fonts
 // Inter text, one real reel poster as the proof. Price and refund are text,
 // not a button, because a preview can't be clicked.
 export default function Image() {
-  const poster = fs.readFileSync(path.join(root, "public/proof/studio-fall-poster.jpg")).toString("base64");
+  const poster = fs.readFileSync(path.join(root, "public/pack/roblox.jpg")).toString("base64");
   const nowrap = { display: "flex", whiteSpace: "nowrap" } as const;
   return new ImageResponse(
     (

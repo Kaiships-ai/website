@@ -19,7 +19,7 @@ export default function TermsPage() {
           Legal
         </span>
         <h1>Terms of Service</h1>
-        <p className={p.updated}>Last updated: 2026-11-03</p>
+        <p className={p.updated}>Last updated: 2026-12-25</p>
         <h2>The library</h2>
         <p>
           Resources published on this site are free to use in your own
@@ -40,21 +40,28 @@ export default function TermsPage() {
           specific runs, not promises. Nothing here is legal, financial, or
           professional advice.
         </p>
-        <h2>Kaiships Studio</h2>
+        <h2>Kaiships Reel Pack</h2>
         <p>
-          Kaiships Studio is a one-time $30 purchase sold through Polar, which
+          Kaiships Reel Pack is a one-time $10 purchase sold through Polar, which
           emails the download right after payment. There is no subscription.
-          You may make unlimited videos, personal or commercial; please
-          don&apos;t share or resell Studio itself. Studio runs inside Claude
-          Code, and your Claude costs are not part of the price.
+          You may make unlimited videos, personal or commercial. The pack runs
+          inside Claude Code, and your Claude costs are not part of the price.
+        </p>
+        <p>
+          Most of the pack is open source by other people:
+          claude-animation-skills by Artem Novitckii and roblox-in-this-town by
+          laSenu, both under the MIT licence. Their licence texts are in the
+          download and stay in force. The authors do not endorse the pack.
         </p>
         <p>
           If you can&apos;t make a reel within 7 days of purchase, DM
-          @kaiships.ai on Instagram for a refund.
+          @kaiparker.stories on Instagram for a refund.
         </p>
         <h2>Contact</h2>
         <p>
-          Questions: <a href={`mailto:${siteConfig.socials.email}`}>{siteConfig.socials.email}</a>
+          Questions: message{" "}
+          <a href={siteConfig.socials.instagram}>@kaiparker.stories on Instagram</a> or
+          ask in <a href={siteConfig.socials.discord}>the Discord</a>.
         </p>
       </article>
     </NightShell>

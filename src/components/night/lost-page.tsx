@@ -13,7 +13,7 @@ export default function LostPage() {
         <span className={`${s.bean} ${p.lostBean}`}>
           <TalkingBean
             say={["I looked. Nothing here."]}
-            label="Bean, the Studio mascot. Click to hear from Bean."
+            label="Bean, the mascot. Click to hear from Bean."
             pose="curious"
             poses={["curious"]}
             eager={["curious"]}
@@ -28,7 +28,7 @@ export default function LostPage() {
         <div className={p.acts}>
           <BuyButton spot="404" />
           <Link className={`${s.btn} ${s.ghost}`} href="/">
-            Back to Kaiships Studio
+            Back to Kaiships Reel Pack
           </Link>
         </div>
       </div>

@@ -16,7 +16,7 @@ export function Hero() {
       <Spotlight />
       <p className={`${s.pill} ${s.enter}`}>
         <i aria-hidden />
-        {studio.maker} · <b>52 film styles</b>
+        {studio.maker} · <b>{studio.badge}</b>
       </p>
       <h1 id="hero-title" className={`${s.h1} ${s.grad}`}>
         You built it with Claude Code.

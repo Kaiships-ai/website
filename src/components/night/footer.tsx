@@ -19,11 +19,11 @@ export function NightFooter({ current }: { current?: string } = {}) {
       <div className={`${s.wrap} ${s.footIn}`}>
         <div>
           <p className={s.footMaker}>
-            Made by Kai. Questions? <Out href={socials.instagram}>@kaiships.ai on Instagram</Out> or{" "}
+            Made by Kai. Questions? <Out href={socials.instagram}>@kaiparker.stories on Instagram</Out> or{" "}
             <Out href={socials.discord}>the Discord</Out>.
           </p>
           <p>© 2026 Kaiships</p>
-          <p>{footer.clawd}</p>
+          <p>{footer.notice}</p>
         </div>
         <nav aria-label="Footer">
           {footer.links.map((l) => {

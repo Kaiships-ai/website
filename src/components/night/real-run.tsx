@@ -7,9 +7,8 @@ const { studio } = siteConfig;
 const run = studio.realRun;
 
 /*
- * 2 · Proof the buyer can check: the 30-second reel first, with a buy button
- * right after it, where belief peaks; then the whole 9:38 session for people
- * who want it. Both players start only when the visitor presses play, with sound.
+ * 2 · Proof the buyer can check: one finished reel with sound, what it took, and a
+ * buy button right after it, where belief peaks. Plays only when pressed.
  */
 export function RealRun() {
   return (
@@ -35,7 +34,7 @@ export function RealRun() {
               playLabel={run.reel.playLabel}
               iconOnly
               event="reel-play"
-              label="The 30-second reel this run made, about Kaiships Studio"
+              label={run.reel.label}
             />
           </div>
           <div className={s.madeText}>
@@ -58,22 +57,6 @@ export function RealRun() {
               <p className={s.btnNote}>{studio.buyNote}</p>
             </div>
           </div>
-        </div>
-
-        <div className={s.session}>
-          <h3>{run.session.title}</h3>
-          <p>{run.session.lead}</p>
-          <figure className={s.player}>
-            <VideoFacade
-              sources={run.sources}
-              poster={run.poster}
-              sizes="(max-width: 1240px) calc(100vw - 40px), 1192px"
-              playLabel={run.playLabel}
-              event="run-play"
-              label="Screen recording of one real Kaiships Studio run, 9 minutes 38 seconds"
-            />
-          </figure>
-          <p className={s.caption}>{run.caption}</p>
         </div>
       </div>
     </section>

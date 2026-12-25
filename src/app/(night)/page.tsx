@@ -9,7 +9,7 @@ const title = `${studio.name} · ${studio.headline}`;
 // layout's title.default, which Next.js does not re-apply on client-side
 // navigation. `absolute` skips the title.template suffix.
 // openGraph replaces the layout's object rather than merging into it, so it
-// repeats type, url and siteName.
+// repeats type, url, siteName and the picture (app/opengraph-image.tsx).
 export const metadata: Metadata = {
   title: { absolute: title },
   description: siteConfig.bio,
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title,
     description: siteConfig.bio,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     creator: "@kaiships",
     title,
     description: siteConfig.bio,
+    images: ["/opengraph-image"],
   },
 };
 
@@ -36,7 +38,7 @@ const productLd = {
   "@type": "Product",
   name: studio.name,
   description: siteConfig.bio,
-  image: `${siteConfig.url}/proof/studio-fall-poster.jpg`,
+  image: `${siteConfig.url}/pack/tabsy.jpg`,
   offers: {
     "@type": "Offer",
     price: studio.price.replace("$", "") + ".00",
@@ -46,7 +48,7 @@ const productLd = {
   },
 };
 
-// The homepage sells one thing: Kaiships Studio, $30 one-time.
+// The homepage sells one thing: the Kaiships Reel Pack, $10 one-time.
 // Copy: site.config.ts `studio`. Design: public/night-full.html (Night).
 // Spec: crowsnest first-principle/trang-ban-nhap.md + da-chac-chan.html step 3.
 export default function Home() {

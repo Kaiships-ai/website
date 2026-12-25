@@ -37,6 +37,20 @@ export function BeforeYouBuy() {
                 <i aria-hidden />
               </summary>
               <p>{f.a}</p>
+              {"links" in f ? (
+                <p>
+                  Free versions:{" "}
+                  {f.links.map((l, n) => (
+                    <span key={l.href}>
+                      {n ? " · " : ""}
+                      <a href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                        <span className={s.srOnly}> (opens in a new tab)</span>
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
               {"cta" in f ? (
                 <div className={s.faqHelp} data-bar-off="">
                   <a
