@@ -64,13 +64,14 @@ export const siteConfig = {
     },
 
     // Clips rendered from the pack, words changed only in the JSON.
+    // Phones open on the third one: keep a bright, busy clip there.
     reels: [
+      { id: "minecraft", video: "/pack/minecraft-loop.mp4", poster: "/pack/minecraft.jpg", tag: "Block by block" },
       { id: "sims", video: "/pack/sims-loop.mp4", poster: "/pack/sims.jpg", tag: "Kitchen on fire" },
       { id: "ps2", video: "/pack/ps2-loop.mp4", poster: "/pack/ps2.jpg", tag: "Police chase" },
-      { id: "breakdown", video: "/pack/breakdown-loop.mp4", poster: "/pack/breakdown.jpg", tag: "Every part, labelled" },
       { id: "roblox", video: "/pack/roblox-loop.mp4", poster: "/pack/roblox.jpg", tag: "The floor is lava" },
+      { id: "breakdown", video: "/pack/breakdown-loop.mp4", poster: "/pack/breakdown.jpg", tag: "Every part, labelled" },
       { id: "anthropic", video: "/pack/anthropic-loop.mp4", poster: "/pack/anthropic.jpg", tag: "Epic ending" },
-      { id: "minecraft", video: "/pack/minecraft-loop.mp4", poster: "/pack/minecraft.jpg", tag: "Block by block" },
     ],
     reelsSource: "6 of the 15 styles. All made with the pack.",
 
