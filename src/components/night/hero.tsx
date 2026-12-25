@@ -34,8 +34,9 @@ export function Hero() {
           </div>
         </div>
         <div className={v.buy}>
-          <BuyButton spot="hero" className={v.bigBuy} />
+          <BuyButton spot="hero" className={`${v.bigBuy} ${v.sheen}`} />
           <p>{studio.buyNote}</p>
+          <span className={v.runsOn}>{studio.runsOn}</span>
         </div>
       </div>
     </section>

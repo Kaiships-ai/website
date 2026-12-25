@@ -22,10 +22,10 @@ export function NightPage() {
       <div className={s.grain} aria-hidden />
       <NightNav name={studio.name} cta={studio.cta} price={studio.price} checkout={studio.checkout} variant="sales" inPageBuy links={studio.nav} />
       <Hero />
-      {/* What it makes, why now, then the price. */}
+      {/* What it makes, the price, then why now. */}
       <Gallery />
-      <Numbers />
       <Pricing />
+      <Numbers />
       <BeforeYouBuy />
       <FinalCta />
       <NightFooter />

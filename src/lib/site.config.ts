@@ -10,7 +10,7 @@ export const siteConfig = {
   // kaiships.ai has no DNS yet (checked 2026-10-02); the live site is the Vercel URL.
   url: "https://kai-ships-ai-website.vercel.app",
   tagline: "Make viral-style videos with AI, from one line.",
-  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once, 7-day refund.",
+  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once. No video in 7 days? Refund.",
   keyword: "PACK",
 
   socials: {
@@ -34,8 +34,9 @@ export const siteConfig = {
     headline: "It's 2026. Why aren't you making viral videos with AI?",
     // The second sentence is for wide screens; phones give its room to the video.
     sub: ["No camera. No face. No editing.", "Type one line and Claude Code makes the video on your own computer."],
-    // One line under the buttons: price terms, refund, can I use it.
-    buyNote: "One payment. 7-day refund. Mac or Linux.",
+    // Under the buttons. The refund always keeps its condition (see the terms).
+    buyNote: "One payment. No video in 7\u00a0days?\u00a0Refund.",
+    runsOn: "Mac or Linux",
     // The video in the first screen: a light, silent copy of monday.mp4.
     hero: {
       video: "/pack/monday-dm.mp4",
@@ -73,16 +74,16 @@ export const siteConfig = {
     ],
     reelsSource: "6 of the 15 styles. All made with the pack.",
 
-    // The styles, then what the video in the first screen took.
+    // The styles, then what one video takes (measured on the video in the first screen).
     gallery: {
       title: "What you can make.",
-      factsTitle: "What the Monday video took",
       facts: [
-        { k: "You type", n: "1 line", t: "Nothing filmed, nothing edited." },
-        { k: "You wait", n: "3 min", t: "About that, on my M5 Mac." },
-        { k: "You get", n: "13 s", t: "1080×1920, no watermark. No sound, so you can add a trending one." },
-        { k: "Next video", n: "$0", t: "It runs on the Claude plan you already have." },
+        { n: "3 min", t: "per video, about, on my M5 Mac" },
+        { n: "1080×1920", t: "13 seconds, vertical" },
+        { n: "0", t: "watermarks" },
+        { n: "$0", t: "more for the next video, on the Claude plan you have" },
       ],
+      sound: "No sound, so you can add a trending one when you post.",
     },
 
     pricing: {

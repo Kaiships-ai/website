@@ -10,7 +10,7 @@ const b = studio.before;
 export function BeforeYouBuy() {
   return (
     <section className={v.sec} id="faq" aria-labelledby="faq-title">
-      <div className={`${s.wrap} ${s.faqGrid}`}>
+      <div className={`${s.wrap} ${s.faqGrid} ${v.faqGrid}`}>
         <div>
           <h2 id="faq-title" className={`${v.h2} ${s.grad} ${s.arrive}`}>
             {b.title}

@@ -18,7 +18,7 @@ export function Pricing() {
           <h2 id="pricing-title" className={`${v.h2} ${s.grad} ${s.arrive}`}>
             {p.title}
           </h2>
-          <p className={`${v.lead} ${s.arrive}`}>{p.lead}</p>
+          <p className={v.lead}>{p.lead}</p>
         </div>
 
         <div className={v.plan}>
