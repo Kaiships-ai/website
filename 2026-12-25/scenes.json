@@ -1,0 +1,5 @@
+[
+ {"sec":8,"from":"top","to":null,"n":"1/3","caption":"Màn hình đầu: video to hơn,\nthấy rõ gõ gì và nhận được gì"},
+ {"sec":8,"from":"top","to":"#styles ul","n":"2/3","caption":"Kéo xuống: gặp ngay cảnh rượt đuổi,\nkhông còn khung gần như đen"},
+ {"sec":8,"from":"#pricing-title","to":"#pricing [data-buy]","n":"3/3","caption":"Dưới nút mua: nói rõ trả tiền trên\nđiện thoại, mở gói trên máy tính"}
+]
