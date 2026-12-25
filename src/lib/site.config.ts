@@ -10,7 +10,7 @@ export const siteConfig = {
   // kaiships.ai has no DNS yet (checked 2026-10-02); the live site is the Vercel URL.
   url: "https://kai-ships-ai-website.vercel.app",
   tagline: "Make viral-style videos with AI, from one line.",
-  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once, 7-day refund.",
+  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once. Can't make a video in 7 days? Refund.",
   keyword: "PACK",
 
   socials: {
@@ -32,25 +32,28 @@ export const siteConfig = {
     refundDays: 7,
     checkout: "https://buy.polar.sh/polar_cl_9QCvsYJb2t7qTmFNc3jjPD0Z8x4DEZryDx87O2XjnDw",
     headline: "It's 2026. Why aren't you making viral videos with AI?",
-    sub: "No camera. No face. No editing. Type one line and Claude Code makes the video on your own computer.",
-    badge: "1 line in, 1 video out",
-    // Non-breaking spaces keep the refund sentence on one line on a phone.
+    // The second sentence is for wide screens; phones give its room to the video.
+    sub: ["No camera. No face. No editing.", "Type one line and Claude Code makes the video on your own computer."],
+    // Under the buttons. The refund always keeps its condition (see the terms).
     buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0video\u00a0in\u00a07\u00a0days?\u00a0Refund.",
-    // Who makes it and can I use it, both on the first screen (FAQ has the long version).
-    maker: "Made by Kai",
-    runsOn: "Runs in Claude Code on macOS and Linux.",
+    runsOn: "Needs Claude Code · Mac or Linux",
+    // The video in the first screen: a light, silent copy of monday.mp4.
+    hero: {
+      video: "/pack/monday-hero.mp4",
+      poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday-hero.webp 540w, /pack/monday-hero-720.webp 720w" },
+      label: "An animated video about surviving a monday",
+    },
     // Every buy button says the outcome, then the price (no surprise at checkout).
     cta: "Get the pack",
     prompt: "/reel surviving a monday",
     nav: [
-      { label: "See it work", href: "#real-run" },
+      { label: "Styles", href: "#styles" },
       { label: "Pricing", href: "#pricing" },
       { label: "FAQ", href: "#faq" },
     ],
 
     // Why now. Each number was read on the linked page on 2026-12-25; "0" is the reader's own.
     numbers: {
-      eyebrow: "Why now",
       title: ["The feed moved to AI.", "Did you?"],
       items: [
         { n: "200B", t: "views a day on YouTube Shorts.", src: { label: "YouTube, 2026", href: "https://blog.youtube/inside-youtube/the-future-of-youtube-2026/" } },
@@ -71,51 +74,44 @@ export const siteConfig = {
     ],
     reelsSource: "6 of the 15 styles. All made with the pack.",
 
-    // One finished reel, then what it took.
-    realRun: {
-      eyebrow: "See it work",
-      title: ["One line in.", "This came out."],
-      lead: "Three scenes, one joke, nothing filmed and nothing edited.",
-      reel: {
-        video: "/pack/monday.mp4",
-        poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday.webp 540w, /pack/monday-720.webp 720w", width: 540, height: 960 },
-        playLabel: "Play the video · 13 s",
-        label: "An animated video about surviving a monday",
-        title: "Surviving a monday",
-        text: "It has no sound, so you can add a trending one when you post it.",
-      },
+    // The styles, then what one video takes (measured on the video in the first screen).
+    gallery: {
+      title: "What you can make.",
       facts: [
-        { k: "You type", t: "1 line." },
-        { k: "You wait", t: "About 3 minutes, on my M5 Mac." },
-        { k: "You get", t: "13 seconds, 1080×1920, no watermark." },
-        { k: "Next video", t: "$0 more. It runs on the Claude plan you already have." },
+        { n: "~3 min", t: "per video, on my M5 Mac" },
+        { n: "1080×1920", t: "13 seconds, vertical" },
+        { n: "0", t: "watermarks" },
+        { n: "$0", t: "more for the next video, on the Claude plan you have" },
       ],
+      sound: "No sound, so you can add a trending one when you post.",
     },
 
     pricing: {
       title: "I sell the shovel.",
       lead: "Everyone is digging for views with AI. I can't promise you gold. I can sell you a good shovel for $10.",
       plan: "Kaiships Reel Pack",
-      note: "Polar emails you the download.",
+      plus: "plus your Claude plan",
+      refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
-        "/reel: 1 line in, one 13-second video out",
-        "13 quick animation styles, also to use alone",
-        "2 longer explainer styles with a free voice",
-        "4 example videos to copy and change",
-        "1 guide for Roblox story videos (needs Roblox Studio and several hours the first time)",
-        "My help in the Discord",
+        { t: "/reel", d: "1 line in, one 13-second video out" },
+        { t: "13 quick styles", d: "animations you can also use alone" },
+        { t: "2 explainer styles", d: "longer, with a free voice" },
+        { t: "4 example videos", d: "to copy and change" },
+        { t: "1 Roblox guide", d: "for Roblox story videos" },
+        { t: "My help", d: "in the Discord" },
       ],
+      // The small print: every cost that is not the $10.
       costs: [
-        { k: "Money", t: "$10 once, plus the Claude plan it runs on. Pro is $20 a month if you don't have one yet." },
+        { k: "Claude plan", t: "The pack runs on it. Pro is $20 a month if you don't have one yet." },
         { k: "Time", t: "Under 2 minutes to set up, then about 2 to 5 minutes per video (measured on an M5 Mac)." },
         { k: "Space", t: "About 1.5 GB free on your disk." },
-        { k: "Risk", t: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back." },
+        { k: "Roblox guide", t: "Needs Roblox Studio and several hours the first time." },
+        { k: "Delivery", t: "Polar emails you the download." },
       ],
       // The other plan's price was read on 2026-12-25 on its maker's own page.
       insteadOf: [
         { k: "An AI video app", n: "$240", per: "a year", t: "InVideo Plus, at $20 a month.", src: "https://invideo.io/faq/which-invideo-pricing-plan-is-best-for-ai-video-creators/" },
         { k: "An editor", n: "$$$", per: "per video", t: "You pay again every time." },
-        { k: "This pack", n: "$10", per: "once", t: "On the Claude plan you already have.", hot: true },
       ],
     },
 
@@ -156,7 +152,6 @@ export const siteConfig = {
     },
 
     final: {
-      eyebrow: "Kaiships Reel Pack",
       title: ["Everyone is digging.", "Get", "the shovel."],
     },
   },

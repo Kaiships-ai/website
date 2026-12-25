@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site.config";
 import { FaqBean } from "./bean";
 import s from "./night.module.css";
+import v from "./sales.module.css";
 
 const { studio } = siteConfig;
 const b = studio.before;
@@ -8,14 +9,10 @@ const b = studio.before;
 /* 7 · What you need, the one thing it can't promise, and the FAQ. */
 export function BeforeYouBuy() {
   return (
-    <section className={s.sec} id="faq" aria-labelledby="faq-title">
-      <div className={`${s.wrap} ${s.faqGrid}`}>
+    <section className={v.sec} id="faq" aria-labelledby="faq-title">
+      <div className={`${s.wrap} ${s.faqGrid} ${v.faqGrid}`}>
         <div>
-          <span className={`${s.eyebrow} ${s.arrive}`}>
-            <i aria-hidden />
-            Before you buy
-          </span>
-          <h2 id="faq-title" className={`${s.h2} ${s.grad} ${s.arrive}`}>
+          <h2 id="faq-title" className={`${v.h2} ${s.grad} ${s.arrive}`}>
             {b.title}
           </h2>
           <ol className={s.req}>
