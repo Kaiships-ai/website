@@ -78,7 +78,7 @@ export const siteConfig = {
     gallery: {
       title: "What you can make.",
       facts: [
-        { n: "3 min", t: "per video, about, on my M5 Mac" },
+        { n: "~3 min", t: "per video, on my M5 Mac" },
         { n: "1080×1920", t: "13 seconds, vertical" },
         { n: "0", t: "watermarks" },
         { n: "$0", t: "more for the next video, on the Claude plan you have" },

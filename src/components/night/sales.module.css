@@ -30,14 +30,16 @@ a.barBuy:active {
 }
 a.sheen {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
 }
 a.sheen::before {
   content: "";
   position: absolute;
+  z-index: -1; /* over the button colour, under its label */
   inset: 0 auto 0 0;
   width: 34%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
   transform: translateX(-110%);
   animation: sheen 7s ease-in-out 1.5s infinite;
   pointer-events: none;
@@ -612,6 +614,35 @@ a.barBuy {
 }
 .card video[data-ready] {
   opacity: 1;
+}
+/* Wide screens: all six in one row, nothing to scroll. */
+@media (min-width: 1000px) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: 20px 24px;
+    overflow: visible;
+  }
+  .cards li {
+    width: auto;
+  }
+  .card {
+    transform: none;
+    border-radius: 20px;
+  }
+  .cards li[data-active] {
+    position: relative;
+    z-index: 1;
+  }
+  .cards li[data-active] .card {
+    transform: scale(1.07);
+  }
+  .controls button.step {
+    display: none;
+  }
 }
 .controls {
   display: flex;

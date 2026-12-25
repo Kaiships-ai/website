@@ -113,7 +113,7 @@ export function StyleGallery({ reels, source }: Props) {
         ))}
       </ul>
       <div className={v.controls}>
-        <button type="button" onClick={() => step(-1)} disabled={centre === 0} aria-label="Previous style">
+        <button type="button" className={v.step} onClick={() => step(-1)} disabled={centre === 0} aria-label="Previous style">
           <svg viewBox="0 0 14 14" aria-hidden>
             <path d="M9 2 4 7l5 5" />
           </svg>
@@ -123,7 +123,7 @@ export function StyleGallery({ reels, source }: Props) {
             {paused ? <path d="M4 2.5v9L11 7z" fill="currentColor" /> : <path d="M4.5 3v8M9.5 3v8" />}
           </svg>
         </button>
-        <button type="button" onClick={() => step(1)} disabled={centre === reels.length - 1} aria-label="Next style">
+        <button type="button" className={v.step} onClick={() => step(1)} disabled={centre === reels.length - 1} aria-label="Next style">
           <svg viewBox="0 0 14 14" aria-hidden>
             <path d="m5 2 5 5-5 5" />
           </svg>
