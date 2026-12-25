@@ -328,6 +328,48 @@ a.bigBuy::after {
     display: none;
   }
 }
+/* Phones: the line you type sits beside the video instead of above it, so the
+   video gets that height too. No height query here: it would flip the layout
+   while the browser's own bars slide away. The width term leaves 118px for the line. */
+@media (max-width: 600px) {
+  .stage {
+    --v: min(max(280px, 100svh - 364px), (100vw - 176px) * 1.7778, 480px);
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+  }
+  .cmd {
+    flex: 0 1 150px;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 12px 14px;
+    text-align: left;
+    white-space: normal;
+  }
+  .cmd small {
+    width: 100%;
+  }
+  .cmd code {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .cmd i {
+    display: none;
+  }
+  .cmd::after {
+    left: 100%;
+    top: 50%;
+    width: 19px;
+    height: 2px;
+  }
+  .gotTag {
+    display: block;
+    left: 14px;
+    top: 14px;
+    bottom: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   a.sheen::before {
     display: none;
@@ -457,8 +499,15 @@ a.barBuy {
 .offer a.bigBuy {
   width: 100%;
 }
+.delivery {
+  margin-top: 18px;
+  color: var(--ink-hi);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .refund {
-  margin-top: 16px;
+  margin-top: 10px;
   color: var(--ink-2);
   font-size: 15px;
   line-height: 1.5;

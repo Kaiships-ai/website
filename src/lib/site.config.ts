@@ -64,13 +64,14 @@ export const siteConfig = {
     },
 
     // Clips rendered from the pack, words changed only in the JSON.
+    // Phones open on the third one: keep a bright, busy clip there.
     reels: [
+      { id: "minecraft", video: "/pack/minecraft-loop.mp4", poster: "/pack/minecraft.jpg", tag: "Block by block" },
       { id: "sims", video: "/pack/sims-loop.mp4", poster: "/pack/sims.jpg", tag: "Kitchen on fire" },
       { id: "ps2", video: "/pack/ps2-loop.mp4", poster: "/pack/ps2.jpg", tag: "Police chase" },
-      { id: "breakdown", video: "/pack/breakdown-loop.mp4", poster: "/pack/breakdown.jpg", tag: "Every part, labelled" },
       { id: "roblox", video: "/pack/roblox-loop.mp4", poster: "/pack/roblox.jpg", tag: "The floor is lava" },
+      { id: "breakdown", video: "/pack/breakdown-loop.mp4", poster: "/pack/breakdown.jpg", tag: "Every part, labelled" },
       { id: "anthropic", video: "/pack/anthropic-loop.mp4", poster: "/pack/anthropic.jpg", tag: "Epic ending" },
-      { id: "minecraft", video: "/pack/minecraft-loop.mp4", poster: "/pack/minecraft.jpg", tag: "Block by block" },
     ],
     reelsSource: "6 of the 15 styles. All made with the pack.",
 
@@ -91,6 +92,8 @@ export const siteConfig = {
       lead: "Everyone is digging for views with AI. I can't promise you gold. I can sell you a good shovel for $10.",
       plan: "Kaiships Reel Pack",
       plus: "plus your Claude plan",
+      // Most visitors are on a phone and the pack runs on a computer.
+      delivery: "You can pay on your phone. Polar emails you the download, to open on your Mac or Linux computer.",
       refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
         { t: "/reel", d: "1 line in, one 13-second video out" },
@@ -106,7 +109,6 @@ export const siteConfig = {
         { k: "Time", t: "Under 2 minutes to set up, then about 2 to 5 minutes per video (measured on an M5 Mac)." },
         { k: "Space", t: "About 1.5 GB free on your disk." },
         { k: "Roblox guide", t: "Needs Roblox Studio and several hours the first time." },
-        { k: "Delivery", t: "Polar emails you the download." },
       ],
       // The other plan's price was read on 2026-12-25 on its maker's own page.
       insteadOf: [
