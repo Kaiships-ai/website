@@ -39,8 +39,8 @@ export const siteConfig = {
     runsOn: "Needs Claude Code · Mac or Linux",
     // The video in the first screen: a light, silent copy of monday.mp4.
     hero: {
-      video: "/pack/monday-dm.mp4",
-      poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday.webp 540w, /pack/monday-720.webp 720w" },
+      video: "/pack/monday-hero.mp4",
+      poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday-hero.webp 540w, /pack/monday-hero-720.webp 720w" },
       label: "An animated video about surviving a monday",
     },
     // Every buy button says the outcome, then the price (no surprise at checkout).

@@ -45,8 +45,14 @@ export function HeroVideo() {
       else if (wants.current) play();
       else setState("stopped");
     }, { threshold: 0.5 });
-    io.observe(el);
-    return () => io.disconnect();
+    // The page itself loads first; the video must not compete with it.
+    const watch = () => io.observe(el);
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch, { once: true });
+    return () => {
+      window.removeEventListener("load", watch);
+      io.disconnect();
+    };
   }, []);
 
   const stopped = state === "stopped";
