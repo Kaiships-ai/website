@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           Legal
         </span>
         <h1>Privacy Policy</h1>
-        <p className={p.updated}>Last updated: 2026-11-03</p>
+        <p className={p.updated}>Last updated: 2026-12-25</p>
         <p className={p.lede}>
           Short version: there are no accounts and no cookies. We count visits
           without knowing who you are, and Polar handles payment.
@@ -40,10 +40,10 @@ export default function PrivacyPage() {
         </ul>
         <h2>Purchases</h2>
         <p>
-          Kaiships Studio is sold through Polar, the merchant of record: Polar
+          Kaiships Reel Pack is sold through Polar, the merchant of record: Polar
           takes the payment and we never see your card details. Polar tells us
-          your email and what you bought, so we can help with setup and
-          refunds.
+          your email and what you bought. We keep that in Loops, our email
+          tool, so we can help with setup and refunds.
         </p>
         <h2>Email capture</h2>
         <p>
@@ -56,18 +56,15 @@ export default function PrivacyPage() {
         <h2>Third-party destinations</h2>
         <p>
           Links to Instagram, TikTok, X, YouTube, and Discord take you to those
-          platforms, where their own privacy policies apply. Help with Studio
+          platforms, where their own privacy policies apply. Help with the pack
           happens on Discord, and a refund request is a DM on Instagram; both
           conversations happen under those platforms&apos; terms.
         </p>
-        <h2>Email</h2>
-        <p>
-          If you email {siteConfig.socials.email}, we use your address only to
-          reply. No lists, no resale.
-        </p>
         <h2>Contact</h2>
         <p>
-          Questions: <a href={`mailto:${siteConfig.socials.email}`}>{siteConfig.socials.email}</a>
+          Questions: message{" "}
+          <a href={siteConfig.socials.instagram}>@kaiparker.stories on Instagram</a> or
+          ask in <a href={siteConfig.socials.discord}>the Discord</a>.
         </p>
       </article>
     </NightShell>

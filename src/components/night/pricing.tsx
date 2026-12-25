@@ -28,13 +28,25 @@ export function Pricing() {
         <div className={s.insteadWrap}>
           <span className={s.eyebrow}>
             <i aria-hidden />
-            Instead of
+            What it costs
           </span>
           <ul className={s.instead}>
             {p.insteadOf.map((x) => (
               <li key={x.k}>
                 <b>{x.k}</b>
-                <span>{x.t}</span>
+                <p className={s.insteadNum}>
+                  <span className={"hot" in x ? s.hot : undefined}>{x.n}</span> <small>{x.per}</small>
+                </p>
+                <span>
+                  {"src" in x ? (
+                    <a href={x.src} target="_blank" rel="noopener noreferrer">
+                      {x.t}
+                      <span className={s.srOnly}> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    x.t
+                  )}
+                </span>
               </li>
             ))}
           </ul>

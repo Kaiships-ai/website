@@ -2,14 +2,16 @@ import { after, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 /**
- * Polar webhook (Standard Webhooks spec). On order.paid for the Reel Kit,
- * tag the buyer in Loops and fire `kit_purchased` (starts onboarding).
+ * Polar webhook (Standard Webhooks spec). On order.paid for the Reel Kit
+ * or the Reel Pack, count the purchase and tag the buyer in Loops. The kit also
+ * fires `kit_purchased` (starts the kit's onboarding mails, wrong for the pack).
  *
  * Env: POLAR_WEBHOOK_SECRET, LOOPS_API_KEY.
  */
 export const runtime = "nodejs";
 
 const REEL_KIT_PRODUCT_ID = "e62fb517-8ad3-42ae-a24d-be4574d09acf";
+const REEL_PACK_PRODUCT_ID = "482bd64c-b763-474c-9178-6c8fc5016adf";
 const TOLERANCE_SECONDS = 5 * 60;
 
 function secretKey(secret: string): Buffer {
@@ -111,12 +113,13 @@ export async function POST(request: Request) {
   }
 
   const order = event.data ?? {};
-  const isKit =
-    order.product_id === REEL_KIT_PRODUCT_ID || order.product?.id === REEL_KIT_PRODUCT_ID;
+  const productId = order.product_id ?? order.product?.id;
+  const isKit = productId === REEL_KIT_PRODUCT_ID;
+  const isPack = productId === REEL_PACK_PRODUCT_ID;
   const email: unknown = order.customer?.email;
   const loopsKey = process.env.LOOPS_API_KEY;
 
-  if (event.type === "order.paid" && isKit && typeof email === "string" && loopsKey) {
+  if (event.type === "order.paid" && (isKit || isPack) && typeof email === "string" && loopsKey) {
     const name: unknown = order.customer?.name;
     const firstName = typeof name === "string" && name.trim() ? name.trim().split(/\s+/)[0] : undefined;
     const meta: Record<string, unknown> = order.metadata ?? {};
@@ -143,7 +146,7 @@ export async function POST(request: Request) {
         buySource: source,
         ...(known ? {} : { source }),
       });
-      await loops("events/send", loopsKey, { email, eventName: "kit_purchased" });
+      if (isKit) await loops("events/send", loopsKey, { email, eventName: "kit_purchased" });
     });
   }
 

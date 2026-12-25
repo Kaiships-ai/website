@@ -91,7 +91,7 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
           Skip to content
         </a>
         <div className={`${s.wrap} ${s.navIn}`}>
-          <a className={s.logo} href={sales ? "#top" : "/"} aria-label={sales ? "Kaiships Studio, back to top" : "Kaiships Studio, home"}>
+          <a className={s.logo} href={sales ? "#top" : "/"} aria-label={sales ? "Kaiships Reel Pack, back to top" : "Kaiships Reel Pack, home"}>
             <i aria-hidden />
             {/* Terms and Privacy keep the buy button on phones: the name gives way, the dot stays. */}
             <span className={inPageBuy ? undefined : p.logoName}>{name}</span>

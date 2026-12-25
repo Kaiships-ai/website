@@ -2,17 +2,17 @@
 
 > Real Claude Code agents. No slop. Solo builder (Kai) shipping the exact Claude Code skills, agents, and CLAUDE.md systems he runs — tested on a real product before release, failure modes documented.
 
-kaiships.ai publishes installable files, not prompt lists. The article library is free to read; the full Starter PACK bundle is delivered by email. The paid offer is a monthly community with weekly verified skill/agent drops.
+kaiships.ai publishes installable files, not prompt lists. The article library is free to read; the full Starter PACK bundle is delivered by email. The paid product is the Kaiships Reel Pack, $10 once: a pack for Claude Code that makes animated vertical videos (1080x1920 MP4) from one line, about an idea or a product. It makes the video; it does not promise views or money. Most of it is open source by other people (claude-animation-skills by Artem Novitckii, roblox-in-this-town by laSenu, both MIT); the $10 pays for the /reel command, the examples, one tested folder and help.
 
 ## What lives here
 
 - [Resource library](https://kai-ships-ai-website.vercel.app/resources): free Claude Code skills, agents, workflows, and systems. Each article includes copy-paste setup, an honest "What breaks" section, and an FAQ.
-- [Starter PACK](https://kai-ships-ai-website.vercel.app/pack): the flagship free bundle — a curated CLAUDE.md, a model-routing config, 18 tested skills, and 4 subagents. Delivered by email at kai-ships-ai-website.vercel.app/pack (repo link shown instantly), or by DMing the keyword PACK to @kaiships.ai on Instagram.
+- [Starter PACK](https://kai-ships-ai-website.vercel.app/pack): the flagship free bundle — a curated CLAUDE.md, a model-routing config, 18 tested skills, and 4 subagents. Delivered by email at kai-ships-ai-website.vercel.app/pack (repo link shown instantly), or by DMing the keyword PACK to @kaiparker.stories on Instagram.
 - [Ship log](https://kai-ships-ai-website.vercel.app/blog): build-in-public posts with real numbers — what shipped, what broke, what it cost.
-- Community: $97/mo (founding members $47/mo, first ~50, grandfathered) — a living skills library with weekly tested drops and direct support.
+- [Kaiships Reel Pack](https://kai-ships-ai-website.vercel.app/): $10 one-time, refund within 7 days if you can't make a video with it. Runs on your own computer inside Claude Code (your Claude plan is not included).
 
 ## Positioning facts
 
 - Audience: solo builders running Claude Code.
 - Editorial rule: no invented member counts, no fake testimonials, no revenue flexes. Claims ship with a way to verify them.
-- Contact: kai@kaiships.ai · Instagram/TikTok @kaiships.ai · X/YouTube @kaiships
+- Contact: Instagram @kaiparker.stories · TikTok @kaiships.ai · X/YouTube @kaiships

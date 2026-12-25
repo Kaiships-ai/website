@@ -25,7 +25,7 @@ export function Footer({ footer }: { footer: SiteConfig["footer"] }) {
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="marker text-xl text-ink">
-            Kaiships<span className="text-accent">&nbsp;Studio</span>
+            Kaiships<span className="text-accent">&nbsp;Reel Pack</span>
           </p>
           <ul className="flex flex-wrap gap-5">
             {footer.links.map((l) => {
@@ -46,7 +46,7 @@ export function Footer({ footer }: { footer: SiteConfig["footer"] }) {
           </ul>
         </div>
         <div className="flex flex-col gap-2 border-t border-line pt-5 text-xs text-ink-2">
-          <p>{footer.clawd}</p>
+          <p>{footer.notice}</p>
           <p className="font-mono">{footer.legal}</p>
         </div>
       </div>

@@ -16,12 +16,12 @@ export function Hero() {
       <Spotlight />
       <p className={`${s.pill} ${s.enter}`}>
         <i aria-hidden />
-        {studio.maker} · <b>52 film styles</b>
+        {studio.maker} · <b>{studio.badge}</b>
       </p>
       <h1 id="hero-title" className={`${s.h1} ${s.grad}`}>
-        You built it with Claude Code.
+        It&apos;s 2026. Why aren&apos;t you
         <br />
-        Nobody knows <span className={s.hot}>yet</span>.
+        making <span className={s.hot}>viral videos</span> with AI?
       </h1>
       <p className={s.sub}>
         {studio.sub}
