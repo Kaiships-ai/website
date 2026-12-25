@@ -32,13 +32,16 @@ export const siteConfig = {
     refundDays: 7,
     checkout: "https://buy.polar.sh/polar_cl_9QCvsYJb2t7qTmFNc3jjPD0Z8x4DEZryDx87O2XjnDw",
     headline: "It's 2026. Why aren't you making viral videos with AI?",
-    sub: "No camera. No face. No editing. Type one line and Claude Code makes the video on your own computer.",
-    badge: "1 line in, 1 video out",
-    // Non-breaking spaces keep the refund sentence on one line on a phone.
-    buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0video\u00a0in\u00a07\u00a0days?\u00a0Refund.",
-    // Who makes it and can I use it, both on the first screen (FAQ has the long version).
-    maker: "Made by Kai",
-    runsOn: "Runs in Claude Code on macOS and Linux.",
+    // The second sentence is for wide screens; phones give its room to the video.
+    sub: ["No camera. No face. No editing.", "Type one line and Claude Code makes the video on your own computer."],
+    // One line under the buttons: price terms, refund, can I use it.
+    buyNote: "One payment. 7-day refund. Mac or Linux.",
+    // The video in the first screen: a light, silent copy of monday.mp4.
+    hero: {
+      video: "/pack/monday-dm.mp4",
+      poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday.webp 540w, /pack/monday-720.webp 720w" },
+      label: "An animated video about surviving a monday",
+    },
     // Every buy button says the outcome, then the price (no surprise at checkout).
     cta: "Get the pack",
     prompt: "/reel surviving a monday",

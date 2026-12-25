@@ -1,53 +1,43 @@
 import { siteConfig } from "@/lib/site.config";
-import { HeroBean } from "./bean";
 import { BuyButton } from "./buy-button";
-import { ReelStrip } from "./reel-strip";
+import { HeroVideo } from "./hero-video";
 import { Spotlight } from "./spotlight";
 import s from "./night.module.css";
+import v from "./sales.module.css";
 
 const { studio } = siteConfig;
 
-/* 1 · Who it is for, what they get, one button, then reels that exist. */
+/* 1 · The question, the finished video with the line that made it, one button. */
 export function Hero() {
-  const prompt = studio.prompt;
   return (
-    <section className={s.hero} id="top" aria-labelledby="hero-title">
+    <section className={v.hero} id="top" aria-labelledby="hero-title">
       <div className={s.glow} aria-hidden />
       <Spotlight />
-      <p className={`${s.pill} ${s.enter}`}>
-        <i aria-hidden />
-        {studio.maker} · <b>{studio.badge}</b>
-      </p>
-      <h1 id="hero-title" className={`${s.h1} ${s.grad}`}>
-        It&apos;s 2026. Why aren&apos;t you
-        <br />
-        making <span className={s.hot}>viral videos</span> with AI?
-      </h1>
-      <p className={s.sub}>
-        {studio.sub}
-      </p>
-      <div className={`${s.ctas} ${s.enter}`} style={{ "--d": 3 } as React.CSSProperties}>
-        <BuyButton spot="hero" className={s.heroBuy} />
+      <div className={v.heroIn}>
+        <div className={v.copy}>
+          <h1 id="hero-title" className={`${v.h1} ${s.grad}`}>
+            It&apos;s 2026. Why aren&apos;t you making <span className={s.hot}>viral videos</span> with AI?
+          </h1>
+          <p className={v.sub}>
+            {studio.sub[0]} <span>{studio.sub[1]}</span>
+          </p>
+        </div>
+        <div className={v.stage}>
+          <p className={v.cmd}>
+            <small>You type</small>
+            <code>{studio.prompt}</code>
+            <i aria-hidden />
+          </p>
+          <div className={v.got}>
+            <HeroVideo />
+            <span className={v.gotTag}>You get this</span>
+          </div>
+        </div>
+        <div className={v.buy}>
+          <BuyButton spot="hero" className={v.bigBuy} />
+          <p>{studio.buyNote}</p>
+        </div>
       </div>
-      <p className={`${s.btnNote} ${s.enter}`} style={{ "--d": 3 } as React.CSSProperties}>
-        {studio.buyNote}
-      </p>
-      <p className={`${s.runsOn} ${s.enter}`} style={{ "--d": 3 } as React.CSSProperties}>
-        {studio.runsOn}
-      </p>
-      <div className={`${s.term} ${s.enter}`} style={{ "--d": 4 } as React.CSSProperties}>
-        <span className={s.or} aria-hidden>
-          ❯
-        </span>
-        <span className={s.srOnly}>Claude Code prompt: {prompt}</span>
-        <span className={s.typed} style={{ "--n": prompt.length } as React.CSSProperties} aria-hidden>
-          {prompt}
-        </span>
-        <span className={s.caret} aria-hidden />
-        <small aria-hidden>Claude Code</small>
-        <HeroBean say={studio.bean.hero.say} />
-      </div>
-      <ReelStrip reels={studio.reels} source={studio.reelsSource} />
     </section>
   );
 }
