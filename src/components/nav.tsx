@@ -59,7 +59,6 @@ export function Nav({ checkout, cta, price }: { checkout: string; cta: string; p
         <Button
           href={checkout}
           variant="accent"
-          umamiEvent="buy-click"
           className="!px-4 !py-2 text-sm sm:!px-5 sm:text-base"
         >
           {cta} · {price}

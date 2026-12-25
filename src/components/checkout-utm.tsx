@@ -8,6 +8,10 @@ import { track } from "@/lib/track";
  * Polar copies these query params into the checkout session metadata, so each
  * order shows which reel/email sold it. Stored in sessionStorage so they survive
  * in-site navigation. No visual output.
+ *
+ * It also counts the tap. A checkout link must not carry `data-umami-event`:
+ * Umami then holds the tap until its server answers, so a slow statistics
+ * server keeps a buyer waiting. Sent from here, the event outlives the page.
  */
 const KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
@@ -46,6 +50,8 @@ export function CheckoutUtm() {
         if (v) data[k] = v;
       }
       track("checkout_click", data);
+      const spot = a.dataset.umamiEventSpot;
+      track("buy-click", spot ? { spot } : undefined);
     };
     document.addEventListener("click", onClick, true);
     document.addEventListener("auxclick", onClick, true);

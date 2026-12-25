@@ -113,7 +113,6 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
           <a
             href={checkout}
             className={`${s.btn} ${s.navCta} ${alone ? s.primary : s.ghost} ${inPageBuy ? "" : p.navCtaStays}`}
-            data-umami-event="buy-click"
             data-umami-event-spot={"nav" satisfies BuySpot}
           >
             {cta} · {price}
@@ -130,7 +129,6 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
           <a
             href={checkout}
             className={`${s.btn} ${s.primary} ${v.barBuy}`}
-            data-umami-event="buy-click"
             data-umami-event-spot={"bar" satisfies BuySpot}
           >
             {cta}
