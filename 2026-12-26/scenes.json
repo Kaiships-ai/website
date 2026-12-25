@@ -1,0 +1,5 @@
+[
+ {"sec":7,"from":"top","to":null,"n":"1/3","caption":"Màn hình đầu: nói rõ Claude Code\nlàm video ngay trên máy của khách"},
+ {"sec":12,"from":"top","to":"#styles ul","n":"2/3","caption":"Dãy kiểu video tự chuyển sang kiểu\ntiếp theo, không cần vuốt"},
+ {"sec":9,"from":"#pricing-title","to":"#pricing h3","toBlock":"start","n":"3/3","caption":"Thẻ giá: giá, những gì nhận được\nvà nút mua nằm trong một màn hình"}
+]

@@ -7,7 +7,7 @@ const { chromium, open } = require("./lib.cjs");
     const out = {};
     await Promise.all(["hero", "bar", "pricing", "final", "nav"].map(async (spot) => {
       const { ctx, page, blocked } = await open(b, base, spot === "nav" ? { w: 1280, h: 800 } : {});
-      const el = page.locator(`a[data-umami-event="buy-click"][data-umami-event-spot="${spot}"]`);
+      const el = page.locator(`a[data-umami-event-spot="${spot}"]`);
       if (spot === "bar") { await page.evaluate(() => document.querySelector("#numbers").scrollIntoView({ behavior: "instant" })); await page.waitForTimeout(800); }
       else await el.scrollIntoViewIfNeeded();
       const buy = page.waitForEvent("requestfailed", { predicate: (r) => /polar\.sh/.test(r.url()), timeout: 8000 }).catch(() => {});

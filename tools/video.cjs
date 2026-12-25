@@ -1,13 +1,13 @@
 // node video.cjs <main url> <branch url> <scenes.json> <out dir>: before | after MP4 and GIF.
 const { chromium, open } = require("./lib.cjs"); const fs = require("fs"); const { execFileSync } = require("child_process");
-const [A, B, file, out] = process.argv.slice(2); const scenes = JSON.parse(fs.readFileSync(file)); const W = 1080, H = 1200, PW = 504, PH = 858, PY = 116;
+const [A, B, file] = process.argv.slice(2), out = require("path").resolve(process.argv[5]); const scenes = JSON.parse(fs.readFileSync(file)); const W = 1080, H = 1200, PW = 504, PH = 858, PY = 116;
 const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a]);
 (async () => {
   const b = await chromium.launch(); const tmp = out + "/tmp"; fs.mkdirSync(tmp, { recursive: true });
   const record = async (base, s, dir) => {
     fs.mkdirSync(dir, { recursive: true }); const { ctx, page } = await open(b, base, { dpr: 2 }); await page.waitForTimeout(700);
     const pos = (sel, block) => page.evaluate(([sel, block]) => { if (sel === "top") return 0; const r = document.querySelector(sel).getBoundingClientRect(); return Math.max(0, scrollY + (block === "start" ? r.top - 76 : r.top + r.height / 2 - innerHeight / 2 + 10)); }, [sel, block]);
-    const from = await pos(s.from, "start"), to = s.to ? await pos(s.to, "mid") : from;
+    const from = await pos(s.from, "start"), to = s.to ? await pos(s.to, s.toBlock || "mid") : from;
     await page.evaluate((v) => scrollTo({ top: v, behavior: "instant" }), from); await page.waitForTimeout(1200);
     const cdp = await ctx.newCDPSession(page), frames = [];
     cdp.on("Page.screencastFrame", (e) => { const f = `${dir}/${String(frames.length).padStart(5, "0")}.jpg`; fs.writeFileSync(f, Buffer.from(e.data, "base64")); frames.push([f, e.metadata.timestamp]); cdp.send("Page.screencastFrameAck", { sessionId: e.sessionId }).catch(() => {}); });
