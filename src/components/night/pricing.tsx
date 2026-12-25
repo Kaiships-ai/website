@@ -46,6 +46,7 @@ export function Pricing() {
               ))}
             </ul>
             <BuyButton spot="pricing" className={v.bigBuy} />
+            <p className={v.delivery}>{p.delivery}</p>
             <p className={v.refund}>{p.refund}</p>
           </div>
           <div className={v.box}>

@@ -499,8 +499,15 @@ a.barBuy {
 .offer a.bigBuy {
   width: 100%;
 }
+.delivery {
+  margin-top: 18px;
+  color: var(--ink-hi);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .refund {
-  margin-top: 16px;
+  margin-top: 10px;
   color: var(--ink-2);
   font-size: 15px;
   line-height: 1.5;

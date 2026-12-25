@@ -92,6 +92,8 @@ export const siteConfig = {
       lead: "Everyone is digging for views with AI. I can't promise you gold. I can sell you a good shovel for $10.",
       plan: "Kaiships Reel Pack",
       plus: "plus your Claude plan",
+      // Most visitors are on a phone and the pack runs on a computer.
+      delivery: "You can pay on your phone. Polar emails you the download, to open on your Mac or Linux computer.",
       refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
         { t: "/reel", d: "1 line in, one 13-second video out" },
@@ -107,7 +109,6 @@ export const siteConfig = {
         { k: "Time", t: "Under 2 minutes to set up, then about 2 to 5 minutes per video (measured on an M5 Mac)." },
         { k: "Space", t: "About 1.5 GB free on your disk." },
         { k: "Roblox guide", t: "Needs Roblox Studio and several hours the first time." },
-        { k: "Delivery", t: "Polar emails you the download." },
       ],
       // The other plan's price was read on 2026-12-25 on its maker's own page.
       insteadOf: [
