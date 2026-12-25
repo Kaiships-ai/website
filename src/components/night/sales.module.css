@@ -457,7 +457,7 @@ a.barBuy {
 /* ————— price ————— */
 .plan {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template: "offer box" auto "pay box" 1fr / 1.05fr 1fr;
   margin-top: 40px;
   overflow: hidden;
   border: 2px solid var(--plan-line);
@@ -466,7 +466,8 @@ a.barBuy {
   box-shadow: var(--plan-lift);
 }
 .offer {
-  padding: 44px 48px;
+  grid-area: offer;
+  padding: 44px 48px 0;
   background: radial-gradient(110% 80% at 0% 0%, var(--plan-glow), transparent 70%);
 }
 .plan h3 {
@@ -527,7 +528,11 @@ a.barBuy {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.offer a.bigBuy {
+.pay {
+  grid-area: pay;
+  padding: 0 48px 44px;
+}
+.pay a.bigBuy {
   width: 100%;
 }
 .delivery {
@@ -544,6 +549,7 @@ a.barBuy {
   line-height: 1.5;
 }
 .box {
+  grid-area: box;
   padding: 44px 48px;
   border-left: 1px solid var(--line);
 }
@@ -604,33 +610,48 @@ a.barBuy {
     font-size: 17px;
   }
   .plan {
-    grid-template-columns: 1fr;
+    /* What is in the pack comes before the button. */
+    grid-template: "offer" auto "box" auto "pay" auto / minmax(0, 1fr);
     margin-top: 28px;
     border-radius: 26px;
   }
   .offer {
-    padding: 26px 22px;
+    padding: 22px 22px 0;
   }
-  .offer a.bigBuy {
+  .pay {
+    padding: 0 22px 24px;
+  }
+  .pay a.bigBuy {
     max-width: none;
+  }
+  .price b {
+    font-size: 92px;
   }
   .versus {
     gap: 14px;
-    margin: 24px 0 20px;
+    margin: 16px 0 14px;
   }
   .box {
-    padding: 24px 22px 14px;
+    padding: 8px 22px 16px;
     border-left: 0;
-    border-top: 1px solid var(--line);
+  }
+  .box ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+    margin-top: 8px;
   }
   .box li {
-    padding: 8px 0 8px 30px;
+    padding: 0 0 0 21px;
+    border-top: 0;
+    font-size: 14px;
   }
   .box li::before {
-    top: 8px;
+    top: 0;
+    font-size: 17px;
   }
   .box b {
-    font-size: 19px;
+    font-size: 15.5px;
   }
   .small {
     grid-template-columns: 1fr;
