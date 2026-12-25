@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site.config";
 import { NightNav } from "./nav";
 import { Hero } from "./hero";
+import { Numbers } from "./numbers";
 import { RealRun } from "./real-run";
 import { Pricing } from "./pricing";
 import { BeforeYouBuy } from "./before-you-buy";
@@ -21,7 +22,8 @@ export function NightPage() {
       <div className={s.grain} aria-hidden />
       <NightNav name={studio.name} cta={studio.cta} price={studio.price} checkout={studio.checkout} variant="sales" inPageBuy links={studio.nav} />
       <Hero />
-      {/* Proof first, as in the approved wireframe: see it work, then the price. */}
+      {/* Why now, then the proof, then the price. */}
+      <Numbers />
       <RealRun />
       <Pricing />
       <BeforeYouBuy />

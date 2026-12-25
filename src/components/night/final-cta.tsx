@@ -27,7 +27,7 @@ export function FinalCta() {
         <h2 id="final-title" className={`${s.finalH2} ${s.grad} ${s.arrive}`}>
           <span>{f.title[0]}</span>
           <span>
-            <span className={s.hot}>{f.title[1]}</span> {f.title[2]}
+            {f.title[1]} <span className={s.hot}>{f.title[2]}</span>
           </span>
         </h2>
         <div className={`${s.ctas} ${s.finalCtas}`}>

@@ -9,8 +9,8 @@ export const siteConfig = {
   domain: "kaiships.ai",
   // kaiships.ai has no DNS yet (checked 2026-10-02); the live site is the Vercel URL.
   url: "https://kai-ships-ai-website.vercel.app",
-  tagline: "A reel for what you built with Claude Code.",
-  bio: "Kaiships Reel Pack: type one line about what you built and Claude Code makes an animated vertical reel on your own computer. $10 one-time, 7-day refund.",
+  tagline: "Make viral-style videos with AI, from one line.",
+  bio: "Type one line and Claude Code makes a vertical video on your own computer. 15 animation styles, no camera, no editing. $10 once, 7-day refund.",
   keyword: "PACK",
 
   socials: {
@@ -24,128 +24,140 @@ export const siteConfig = {
   },
 
   // The one paid product: the Reel Pack, $10. Most of it is open source by other
-  // people, and the page says so. Numbers were measured on the zip buyers download;
+  // people; the FAQ and the terms say so. The page sells the tool and promises no money. Numbers were measured on the zip buyers download;
   // don't add one that was not. (The 3D edition is parked on branch kaiships-studio-2.)
   studio: {
     name: "Kaiships Reel Pack",
     price: "$10",
     refundDays: 7,
     checkout: "https://buy.polar.sh/polar_cl_9QCvsYJb2t7qTmFNc3jjPD0Z8x4DEZryDx87O2XjnDw",
-    headline: "You built it with Claude Code. Nobody knows yet.",
-    sub: "Type one line about it. Claude Code makes an animated reel on your own computer: the problem, your product, the ask. No camera, no editing.",
-    badge: "one line in, one reel out",
+    headline: "It's 2026. Why aren't you making viral videos with AI?",
+    sub: "No camera. No face. No editing. Type one line and Claude Code makes the video on your own computer.",
+    badge: "1 line in, 1 video out",
     // Non-breaking spaces keep the refund sentence on one line on a phone.
-    buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0reel\u00a0in\u00a07\u00a0days?\u00a0Refund.",
+    buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0video\u00a0in\u00a07\u00a0days?\u00a0Refund.",
     // Who makes it and can I use it, both on the first screen (FAQ has the long version).
     maker: "Made by Kai",
     runsOn: "Runs in Claude Code on macOS and Linux.",
     // Every buy button says the outcome, then the price (no surprise at checkout).
     cta: "Get the pack",
-    prompt: "/reel it splits dinner bills",
+    prompt: "/reel surviving a monday",
     nav: [
       { label: "See it work", href: "#real-run" },
       { label: "Pricing", href: "#pricing" },
       { label: "FAQ", href: "#faq" },
     ],
 
+    // Why now. Each number was read on the linked page on 2026-12-25; "0" is the reader's own.
+    numbers: {
+      eyebrow: "Why now",
+      title: ["The feed moved to AI.", "Did you?"],
+      items: [
+        { n: "200B", t: "views a day on YouTube Shorts.", src: { label: "YouTube, 2026", href: "https://blog.youtube/inside-youtube/the-future-of-youtube-2026/" } },
+        { n: "1 in 5", t: "Shorts shown to a new account were made with AI.", src: { label: "Kapwing study", href: "https://www.kapwing.com/blog/ai-slop-report-the-global-rise-of-low-quality-ai-videos/" } },
+        { n: "2B", t: "views on one AI-made channel.", src: { label: "Kapwing study", href: "https://www.kapwing.com/blog/ai-slop-report-the-global-rise-of-low-quality-ai-videos/" } },
+        { n: "0", t: "from you, if you never post one.", hot: true },
+      ],
+    },
+
     // Clips rendered from the pack, words changed only in the JSON.
     reels: [
-      { id: "sims", video: "/pack/sims-loop.mp4", poster: "/pack/sims.jpg", tag: "Splits dinner bills" },
-      { id: "ps2", video: "/pack/ps2-loop.mp4", poster: "/pack/ps2.jpg", tag: "Prints shop labels" },
-      { id: "breakdown", video: "/pack/breakdown-loop.mp4", poster: "/pack/breakdown.jpg", tag: "Shows every feature" },
-      { id: "roblox", video: "/pack/roblox-loop.mp4", poster: "/pack/roblox.jpg", tag: "Cleans your inbox" },
-      { id: "anthropic", video: "/pack/anthropic-loop.mp4", poster: "/pack/anthropic.jpg", tag: "The last shot" },
-      { id: "minecraft", video: "/pack/minecraft-loop.mp4", poster: "/pack/minecraft.jpg", tag: "Built block by block" },
+      { id: "sims", video: "/pack/sims-loop.mp4", poster: "/pack/sims.jpg", tag: "Kitchen on fire" },
+      { id: "ps2", video: "/pack/ps2-loop.mp4", poster: "/pack/ps2.jpg", tag: "Police chase" },
+      { id: "breakdown", video: "/pack/breakdown-loop.mp4", poster: "/pack/breakdown.jpg", tag: "Every part, labelled" },
+      { id: "roblox", video: "/pack/roblox-loop.mp4", poster: "/pack/roblox.jpg", tag: "The floor is lava" },
+      { id: "anthropic", video: "/pack/anthropic-loop.mp4", poster: "/pack/anthropic.jpg", tag: "Epic ending" },
+      { id: "minecraft", video: "/pack/minecraft-loop.mp4", poster: "/pack/minecraft.jpg", tag: "Block by block" },
     ],
-    reelsSource: "Made with the pack. The products are made up.",
+    reelsSource: "6 of the 15 styles. All made with the pack.",
 
     // One finished reel, then what it took.
     realRun: {
       eyebrow: "See it work",
       title: ["One line in.", "This came out."],
-      lead: "Three shots, three styles, joined into one reel: the problem, the product, the ask.",
+      lead: "Three scenes, one joke, nothing filmed and nothing edited.",
       reel: {
-        video: "/pack/tabsy.mp4",
-        poster: { src: "/pack/tabsy.jpg", srcSet: "/pack/tabsy.webp 540w, /pack/tabsy-720.webp 720w", width: 540, height: 960 },
-        playLabel: "Play the reel · 13 s",
-        label: "A reel about Tabsy, a made-up app that splits dinner bills",
-        title: "Tabsy, a made-up app",
-        text: "It has no sound, like every quick reel in the pack. Add a sound when you post it.",
+        video: "/pack/monday.mp4",
+        poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday.webp 540w, /pack/monday-720.webp 720w", width: 540, height: 960 },
+        playLabel: "Play the video · 13 s",
+        label: "An animated video about surviving a monday",
+        title: "Surviving a monday",
+        text: "It has no sound, so you can add a trending one when you post it.",
       },
       facts: [
-        { k: "You type", t: "One line about what you built." },
-        { k: "Time", t: "2 to 4 minutes of rendering for a 12-second reel, on my M5 Mac." },
-        { k: "Your first time", t: "One command. Under 2 minutes on my connection." },
-        { k: "You get", t: "A 1080×1920 MP4, 30 pictures a second, no watermark." },
+        { k: "You type", t: "1 line." },
+        { k: "You wait", t: "About 3 minutes, on my M5 Mac." },
+        { k: "You get", t: "13 seconds, 1080×1920, no watermark." },
+        { k: "Next video", t: "$0 more. It runs on the Claude plan you already have." },
       ],
     },
 
     pricing: {
-      title: "Pay once. Keep it.",
-      lead: "What you get, what it costs you, and what is free elsewhere.",
+      title: "I sell the shovel.",
+      lead: "Everyone is digging for views with AI. I can't promise you gold. I can sell you a good shovel for $10.",
       plan: "Kaiships Reel Pack",
       note: "Polar emails you the download.",
       gets: [
-        "/reel: three shots about your product, joined into one reel",
+        "/reel: 1 line in, one 13-second video out",
         "13 quick animation styles, also to use alone",
         "2 longer explainer styles with a free voice",
-        "A guide for Roblox story videos (its author tested it on Windows only)",
-        "Example reels to copy",
-        "Discord help",
+        "4 example videos to copy and change",
+        "1 guide for Roblox story videos (needs Roblox Studio and several hours the first time)",
+        "My help in the Discord",
       ],
       costs: [
-        { k: "Money", t: "$10 once. No monthly plan. It runs on your own Claude plan (not included)." },
-        { k: "Open source", t: "The styles and the Roblox guide are other people's free MIT projects. Your $10 is for /reel, the examples, one tested folder and my help." },
-        { k: "Time", t: "Under 2 minutes to set up, then 2 to 4 minutes of rendering per reel (measured on an M5 Mac)." },
-        { k: "Risk", t: "Can't make a reel on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back." },
+        { k: "Money", t: "$10 once, plus the Claude plan it runs on. Pro is $20 a month if you don't have one yet." },
+        { k: "Time", t: "Under 2 minutes to set up, then about 2 to 5 minutes per video (measured on an M5 Mac)." },
+        { k: "Space", t: "About 1.5 GB free on your disk." },
+        { k: "Risk", t: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back." },
       ],
-      // What the pack removes next to each alternative. Claims are about the
-      // pack only, not about other people's products.
+      // The other plan's price was read on 2026-12-25 on its maker's own page.
       insteadOf: [
-        { k: "Filming yourself", t: "No camera, no retakes, no editing." },
-        { k: "Hiring an editor", t: "No fee per video. $10 once, unlimited reels." },
-        { k: "Template apps", t: "No monthly plan, and Claude writes the words for your product." },
+        { k: "An AI video app", n: "$240", per: "a year", t: "InVideo Plus, at $20 a month.", src: "https://invideo.io/faq/which-invideo-pricing-plan-is-best-for-ai-video-creators/" },
+        { k: "An editor", n: "$$$", per: "per video", t: "You pay again every time." },
+        { k: "This pack", n: "$10", per: "once", t: "On the Claude plan you already have.", hot: true },
       ],
     },
 
     before: {
       title: "What you need.",
       needs: [
-        { t: "Claude Code", d: "The pack runs inside it, on your own Claude plan (not included in the $10)." },
+        { t: "Claude Code", d: "It comes with Claude Pro ($20 a month) and the bigger plans. Not included in the $10." },
         { t: "macOS or Linux", d: "With ffmpeg, Node.js 18+ and Python 3.9+, all free. I tested the pack on a Mac. Windows is not tested." },
       ],
-      promise: "It makes the reel. It can't promise views or sales.",
+      promise: "It makes the video. Views and money are not in the box.",
       faq: [
         {
           q: "What if it doesn't work on my machine?",
-          a: "Ask in the Discord and I'll help you get it running. If you still can't make a reel, message @kaiparker.stories on Instagram within 7 days and you get your money back.",
+          a: "Ask in the Discord and I'll help you get it running. If you still can't make a video, message @kaiparker.stories on Instagram within 7 days and you get your money back.",
           cta: { label: "Join the Discord", href: "https://discord.gg/MAAJmghmrA", event: "discord-click" },
         },
+        { q: "Will I make money with it?", a: "I don't promise that, and nobody honest can. The pack makes videos fast and cheap. The idea, the posting and the views are your part." },
+        { q: "I can't code. Can I use it?", a: "Yes, if you can copy two commands into a terminal: one gets the free tools, one sets up the pack. After that you type /reel and your idea in plain words, and Claude Code does the rest." },
+        { q: "What can I make?", a: "Short jokes, stories and promos. The scenes are ready-made (a lava classroom, a kitchen on fire, a police chase, a house that builds itself and more), and Claude picks three and writes your words into them. You can ask for a new scene too: it takes longer and uses more of your Claude plan." },
+        { q: "What happens after I pay?", a: "Polar emails you the download. Unzip it, run ./install.sh once, open Claude Code and type /reel with your idea." },
+        { q: "Does it have sound?", a: "The quick videos have none: add a trending sound when you post, or give /reel a music file you may use. The two explainer styles come with a voice. They need Python 3.10 to 3.13, about 1 GB more and a longer session." },
+        { q: "Can I post them for clients or my business?", a: "Yes. As many videos as your Claude plan allows, personal or commercial, with no watermark. Just don't put another company's name or logo in them." },
         {
-          q: "Isn't this free on GitHub?",
-          a: "Most of it, yes. The styles are claude-animation-skills by Artem Novitckii, and the Roblox guide is roblox-in-this-town by laSenu, both under the MIT licence. They did not make or endorse this pack. You pay for /reel, the examples, one tested folder and help when you are stuck. If you like to set things up yourself, use the free versions.",
+          q: "Is it open source?",
+          a: "Mostly. The styles are claude-animation-skills by Artem Novitckii (3,800 stars on GitHub) and the Roblox guide is roblox-in-this-town by laSenu. Both are free under the MIT licence, and neither author made or endorsed this pack. I found them, tested them, put them in one folder, added /reel, and I help when you are stuck. That is what the $10 is for.",
           links: [
             { label: "claude-animation-skills", href: "https://github.com/artemnovitckii/claude-animation-skills" },
             { label: "roblox-in-this-town", href: "https://github.com/laSenu/roblox-in-this-town" },
           ],
         },
-        { q: "What happens after I pay?", a: "Polar emails you the download. Unzip it, run ./install.sh once, open Claude Code and type /reel with one line about what you built." },
-        { q: "How long does a reel take?", a: "On my M5 Mac, two 12-second reels took 2 and 4 minutes to render, plus the time Claude needs to write the words. An older computer takes longer. A new scene, instead of new words, takes longer and uses more of your Claude plan." },
-        { q: "Does it have sound?", a: "The quick reels have none: add a sound in Instagram or TikTok, or give /reel a music file you may use. The two explainer styles come with a voice; they need about 1 GB more and a longer session." },
-        { q: "Can I use the reels for my business?", a: "Yes. Unlimited reels, personal or commercial, with no watermark." },
-        { q: "Will my reel get views?", a: "It makes the reel. It can't promise views or sales." },
       ],
     },
 
     // Bean, the lead studio mascot. It speaks only when clicked.
     bean: {
-      hero: { say: ["Hi, I'm Bean.", "One line in, one reel out."] },
+      hero: { say: ["Hi, I'm Bean.", "One line in, one video out."] },
       faq: { say: ["Stuck? Ask in the Discord.", "Kai helps there."] },
     },
 
     final: {
       eyebrow: "Kaiships Reel Pack",
-      title: ["Your next reel is", "one line", "away."],
+      title: ["Everyone is digging.", "Get", "the shovel."],
     },
   },
 

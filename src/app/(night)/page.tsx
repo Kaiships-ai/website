@@ -38,7 +38,7 @@ const productLd = {
   "@type": "Product",
   name: studio.name,
   description: siteConfig.bio,
-  image: `${siteConfig.url}/pack/tabsy.jpg`,
+  image: `${siteConfig.url}/pack/monday.jpg`,
   offers: {
     "@type": "Offer",
     price: studio.price.replace("$", "") + ".00",

@@ -42,8 +42,8 @@ export default function PrivacyPage() {
         <p>
           Kaiships Reel Pack is sold through Polar, the merchant of record: Polar
           takes the payment and we never see your card details. Polar tells us
-          your email and what you bought, so we can help with setup and
-          refunds.
+          your email and what you bought. We keep that in Loops, our email
+          tool, so we can help with setup and refunds.
         </p>
         <h2>Email capture</h2>
         <p>

@@ -39,7 +39,7 @@ export function BeforeYouBuy() {
               <p>{f.a}</p>
               {"links" in f ? (
                 <p>
-                  Free versions:{" "}
+                  The originals:{" "}
                   {f.links.map((l, n) => (
                     <span key={l.href}>
                       {n ? " · " : ""}

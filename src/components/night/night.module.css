@@ -1799,6 +1799,81 @@
   margin-top: 4px;
 }
 
+.insteadNum {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.instead .insteadNum span {
+  display: inline;
+  margin: 0;
+}
+.instead .insteadNum span:not(.hot) {
+  color: var(--ink);
+}
+.instead .insteadNum .hot {
+  color: transparent;
+}
+.insteadNum small {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+.instead a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ————— why now: the numbers ————— */
+.nums {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 28px;
+  margin: var(--gap-content) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nums li {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+}
+.nums b {
+  align-self: flex-start;
+  font-family: var(--display);
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.nums span {
+  margin-top: 12px;
+  line-height: 1.45;
+}
+.nums a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .nums {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+}
+
 /* ————— 7 · before you buy + faq ————— */
 .faqGrid {
   display: grid;

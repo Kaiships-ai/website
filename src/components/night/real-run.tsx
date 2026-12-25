@@ -7,7 +7,7 @@ const { studio } = siteConfig;
 const run = studio.realRun;
 
 /*
- * 2 · Proof the buyer can check: one finished reel with sound, what it took, and a
+ * 3 · Proof the buyer can check: one finished video, what it took, and a
  * buy button right after it, where belief peaks. Plays only when pressed.
  */
 export function RealRun() {

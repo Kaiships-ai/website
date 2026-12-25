@@ -8,7 +8,7 @@ import "../globals.css";
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Nav checkout={siteConfig.studio.checkout} cta={siteConfig.studio.cta} price={siteConfig.studio.price} />
+      <Nav checkout={siteConfig.studio.checkout} cta="Reel Pack" price={siteConfig.studio.price} />
       <main className="flex-1">{children}</main>
       <Footer footer={siteConfig.footer} />
       <ExitIntent />

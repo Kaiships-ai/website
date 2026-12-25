@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 function Logo() {
   return (
     <>
-      Kaiships<span className="text-accent">&nbsp;Reel Pack</span>
+      Kaiships<span className="hidden text-accent sm:inline">&nbsp;Reel Pack</span>
     </>
   );
 }

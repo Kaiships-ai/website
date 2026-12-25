@@ -58,14 +58,13 @@ export default function Image() {
               letterSpacing: -2,
             }}
           >
-            {/* Satori kerns "Yo" when drawing but not when measuring, which leaves a wide
-                space after "You"; a smaller explicit gap evens it out. */}
+            <span style={nowrap}>It&apos;s 2026. Why aren&apos;t</span>
             <span style={nowrap}>
-              You<span style={{ marginLeft: 3 }}>built it with</span>
+              you making<span style={{ color: "#f0874f", marginLeft: 14 }}>viral</span>
             </span>
-            <span style={nowrap}>Claude Code.</span>
             <span style={nowrap}>
-              Nobody knows<span style={{ color: "#f0874f", marginLeft: 10 }}>yet.</span>
+              <span style={{ color: "#f0874f" }}>videos</span>
+              <span style={{ marginLeft: 14 }}>with AI?</span>
             </span>
           </div>
           <div style={{ display: "flex", marginTop: 26, fontSize: 25, lineHeight: 1.4, color: "#b4b1cc", textWrap: "balance" }}>
