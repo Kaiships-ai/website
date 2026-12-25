@@ -1,97 +1,74 @@
 import { siteConfig } from "@/lib/site.config";
 import { BuyButton } from "./buy-button";
 import s from "./night.module.css";
+import v from "./sales.module.css";
 
 const { studio } = siteConfig;
 const p = studio.pricing;
 
 /*
- * 6 · What it replaces first, so the price is read against the buyer's real
- * alternatives; then one card with the value next to the whole cost (money,
- * effort, time, risk). The section ends on its button.
+ * The price against what else it costs to get videos, then one card: $10,
+ * the button and the refund beside what is in the pack. Small print after.
  */
 export function Pricing() {
   return (
-    <section className={s.sec} id="pricing" aria-labelledby="pricing-title">
+    <section className={v.sec} id="pricing" aria-labelledby="pricing-title">
       <div className={s.wrap}>
-        <div className={s.center}>
-          <span className={`${s.eyebrow} ${s.arrive}`}>
-            <i aria-hidden />
-            Pricing
-          </span>
-          <h2 id="pricing-title" className={`${s.h2} ${s.grad} ${s.arrive}`}>
+        <div className={v.head}>
+          <h2 id="pricing-title" className={`${v.h2} ${s.grad} ${s.arrive}`}>
             {p.title}
           </h2>
-          <p className={`${s.lead} ${s.arrive}`}>{p.lead}</p>
+          <p className={`${v.lead} ${s.arrive}`}>{p.lead}</p>
         </div>
 
-        <div className={s.insteadWrap}>
-          <span className={s.eyebrow}>
-            <i aria-hidden />
-            What it costs
-          </span>
-          <ul className={s.instead}>
-            {p.insteadOf.map((x) => (
-              <li key={x.k}>
-                <b>{x.k}</b>
-                <p className={s.insteadNum}>
-                  <span className={"hot" in x ? s.hot : undefined}>{x.n}</span> <small>{x.per}</small>
-                </p>
-                <span>
+        <div className={v.plan}>
+          <div className={v.offer}>
+            <h3>{p.plan}</h3>
+            <p className={v.price}>
+              <b>{studio.price}</b> once
+            </p>
+            <ul className={v.versus}>
+              {p.insteadOf.map((x) => (
+                <li key={x.k}>
+                  <span>{x.k}</span>
+                  <b>
+                    {x.n} <small>{x.per}</small>
+                  </b>
                   {"src" in x ? (
                     <a href={x.src} target="_blank" rel="noopener noreferrer">
                       {x.t}
                       <span className={s.srOnly}> (opens in a new tab)</span>
                     </a>
                   ) : (
-                    x.t
+                    <em>{x.t}</em>
                   )}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={s.plan}>
-          <div className={s.planHead}>
-            <h3>{p.plan}</h3>
-            <div className={s.pr}>
-              <b>{studio.price}</b>
-              <span>one-time</span>
-            </div>
+                </li>
+              ))}
+            </ul>
+            <BuyButton spot="pricing" className={v.bigBuy} />
+            <p className={v.refund}>{p.refund}</p>
           </div>
-          <div className={s.planCols}>
-            <div>
-              <span className={s.eyebrow}>
-                <i aria-hidden />
-                You get
-              </span>
-              <ul className={s.gets}>
-                {p.gets.map((g) => (
-                  <li key={g}>{g}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <span className={s.eyebrow}>
-                <i aria-hidden />
-                It costs you
-              </span>
-              <dl className={s.costs}>
-                {p.costs.map((c) => (
-                  <div key={c.k}>
-                    <dt>{c.k}</dt>
-                    <dd>{c.t}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-          <div className={s.planFoot}>
-            <BuyButton spot="pricing" className={s.planBuy} />
-            <p className={s.planNote}>{p.note}</p>
+          <div className={v.box}>
+            <h3>You get</h3>
+            <ul>
+              {p.gets.map((g) => (
+                <li key={g.t}>
+                  <b>{g.t}</b>
+                  <span>{g.d}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
+        <dl className={v.small}>
+          {p.costs.map((c) => (
+            <div key={c.k}>
+              <dt>{c.k}</dt>
+              <dd>{c.t}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

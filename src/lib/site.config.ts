@@ -99,26 +99,27 @@ export const siteConfig = {
       title: "I sell the shovel.",
       lead: "Everyone is digging for views with AI. I can't promise you gold. I can sell you a good shovel for $10.",
       plan: "Kaiships Reel Pack",
-      note: "Polar emails you the download.",
+      refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
-        "/reel: 1 line in, one 13-second video out",
-        "13 quick animation styles, also to use alone",
-        "2 longer explainer styles with a free voice",
-        "4 example videos to copy and change",
-        "1 guide for Roblox story videos (needs Roblox Studio and several hours the first time)",
-        "My help in the Discord",
+        { t: "/reel", d: "1 line in, one 13-second video out" },
+        { t: "13 quick styles", d: "animations you can also use alone" },
+        { t: "2 explainer styles", d: "longer, with a free voice" },
+        { t: "4 example videos", d: "to copy and change" },
+        { t: "1 Roblox guide", d: "for Roblox story videos" },
+        { t: "My help", d: "in the Discord" },
       ],
+      // The small print: every cost that is not the $10.
       costs: [
-        { k: "Money", t: "$10 once, plus the Claude plan it runs on. Pro is $20 a month if you don't have one yet." },
+        { k: "Claude plan", t: "The pack runs on it. Pro is $20 a month if you don't have one yet." },
         { k: "Time", t: "Under 2 minutes to set up, then about 2 to 5 minutes per video (measured on an M5 Mac)." },
         { k: "Space", t: "About 1.5 GB free on your disk." },
-        { k: "Risk", t: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back." },
+        { k: "Roblox guide", t: "Needs Roblox Studio and several hours the first time." },
+        { k: "Delivery", t: "Polar emails you the download." },
       ],
       // The other plan's price was read on 2026-12-25 on its maker's own page.
       insteadOf: [
         { k: "An AI video app", n: "$240", per: "a year", t: "InVideo Plus, at $20 a month.", src: "https://invideo.io/faq/which-invideo-pricing-plan-is-best-for-ai-video-creators/" },
         { k: "An editor", n: "$$$", per: "per video", t: "You pay again every time." },
-        { k: "This pack", n: "$10", per: "once", t: "On the Claude plan you already have.", hot: true },
       ],
     },
 
