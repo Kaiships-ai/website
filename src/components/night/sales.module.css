@@ -271,3 +271,19 @@ a.bigBuy::after {
     transition: none;
   }
 }
+
+/* ————— phone buy bar (nav.tsx) ————— */
+.barPrice {
+  flex: none;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.barPrice b {
+  font: 800 32px/1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--ink-hi);
+}
+a.barBuy {
+  font-size: 18px;
+  font-weight: 700;
+}

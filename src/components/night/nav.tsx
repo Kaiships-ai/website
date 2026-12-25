@@ -5,6 +5,7 @@ import type { BuySpot } from "./buy-button";
 import { ThemeToggle } from "./theme-toggle";
 import s from "./night.module.css";
 import p from "./shell.module.css";
+import v from "./sales.module.css";
 
 type Props = {
   name: string;
@@ -121,13 +122,16 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
       {/* Outside the header: its backdrop-filter would pin a fixed child to the header. */}
       {sales ? (
         <div className={`${s.bar} ${bar ? s.barOn : ""}`} data-buy-bar>
+          <p className={v.barPrice}>
+            <b>{price}</b> once
+          </p>
           <a
             href={checkout}
-            className={`${s.btn} ${s.primary}`}
+            className={`${s.btn} ${s.primary} ${v.barBuy}`}
             data-umami-event="buy-click"
             data-umami-event-spot={"bar" satisfies BuySpot}
           >
-            {cta} · {price}
+            {cta}
           </a>
         </div>
       ) : null}

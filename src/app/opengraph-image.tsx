@@ -68,7 +68,7 @@ export default function Image() {
             </span>
           </div>
           <div style={{ display: "flex", marginTop: 26, fontSize: 25, lineHeight: 1.4, color: "#b4b1cc", textWrap: "balance" }}>
-            {studio.sub}
+            {studio.sub.join(" ")}
           </div>
           <div style={{ ...nowrap, marginTop: "auto", alignItems: "baseline" }}>
             <span style={{ fontFamily: "Bricolage", fontWeight: 800, fontSize: 52, color: "#f0874f" }}>{studio.price}</span>

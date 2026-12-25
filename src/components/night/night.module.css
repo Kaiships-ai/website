@@ -609,7 +609,9 @@
     scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
   .bar {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     position: fixed;
     left: 0;
     right: 0;
@@ -632,7 +634,7 @@
     transition: transform 200ms var(--ease-out);
   }
   .bar .btn {
-    width: 100%;
+    flex: 1;
     min-height: 52px;
     white-space: nowrap;
   }
