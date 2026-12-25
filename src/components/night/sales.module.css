@@ -147,6 +147,9 @@ a.bigBuy::after {
   box-shadow: var(--hi);
   white-space: nowrap;
 }
+.maker {
+  display: none;
+}
 .cmd::after {
   content: "";
   position: absolute;
@@ -338,8 +341,12 @@ a.bigBuy::after {
     justify-content: center;
     gap: 18px;
   }
-  .cmd {
+  .steps {
     flex: 0 1 150px;
+    display: grid;
+    gap: 18px;
+  }
+  .cmd {
     flex-wrap: wrap;
     gap: 6px;
     margin: 0;
@@ -357,11 +364,35 @@ a.bigBuy::after {
   .cmd i {
     display: none;
   }
+  /* You type, down to Claude Code, across to the video. */
   .cmd::after {
+    height: 19px;
+  }
+  .maker {
+    position: relative;
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--field);
+    box-shadow: var(--hi);
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .maker b {
+    display: block;
+    color: var(--ink-hi);
+  }
+  .maker::after {
+    content: "";
+    position: absolute;
     left: 100%;
     top: 50%;
     width: 19px;
     height: 2px;
+    background: var(--or);
   }
   .gotTag {
     display: block;

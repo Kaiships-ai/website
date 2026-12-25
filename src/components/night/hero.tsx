@@ -23,11 +23,17 @@ export function Hero() {
           </p>
         </div>
         <div className={v.stage}>
-          <p className={v.cmd}>
-            <small>You type</small>
-            <code>{studio.prompt}</code>
-            <i aria-hidden />
-          </p>
+          <div className={v.steps}>
+            <p className={v.cmd}>
+              <small>You type</small>
+              <code>{studio.prompt}</code>
+              <i aria-hidden />
+            </p>
+            {/* Phones only: the second sentence of the intro, which has no room above. */}
+            <p className={v.maker}>
+              <b>{studio.maker[0]}</b> {studio.maker[1]}
+            </p>
+          </div>
           <div className={v.got}>
             <HeroVideo />
             <span className={v.gotTag}>You get this</span>
