@@ -23,7 +23,7 @@ function read(key: string): string | null {
   }
 }
 
-export function CheckoutUtm() {
+export function CheckoutUtm({ checkout }: { checkout: string }) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     for (const k of KEYS) {
@@ -35,7 +35,8 @@ export function CheckoutUtm() {
       }
     }
 
-    const onClick = (e: Event) => {
+    const onClick = (e: MouseEvent) => {
+      if (e.type === "auxclick" && e.button !== 1) return; // a right-click opens nothing
       const a = (e.target as Element | null)?.closest?.("a[href*='buy.polar.sh']") as HTMLAnchorElement | null;
       if (!a) return;
       const url = new URL(a.href);
@@ -50,6 +51,8 @@ export function CheckoutUtm() {
         if (v) data[k] = v;
       }
       track("checkout_click", data);
+      // Other products' checkout links are not a buy-click of the pack.
+      if (!a.href.startsWith(checkout)) return;
       const spot = a.dataset.umamiEventSpot;
       track("buy-click", spot ? { spot } : undefined);
     };
@@ -59,6 +62,6 @@ export function CheckoutUtm() {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("auxclick", onClick, true);
     };
-  }, []);
+  }, [checkout]);
   return null;
 }

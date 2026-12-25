@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site.config";
 export function SiteScripts() {
   return (
     <>
-      <CheckoutUtm />
+      <CheckoutUtm checkout={siteConfig.studio.checkout} />
       {/* Only Vercel serves /_vercel/insights and /_vercel/speed-insights; elsewhere the scripts 404. */}
       {process.env.VERCEL && <Analytics />}
       {process.env.VERCEL && <SpeedInsights />}
