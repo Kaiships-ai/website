@@ -46,14 +46,13 @@ export const siteConfig = {
     cta: "Get the pack",
     prompt: "/reel surviving a monday",
     nav: [
-      { label: "See it work", href: "#real-run" },
+      { label: "Styles", href: "#styles" },
       { label: "Pricing", href: "#pricing" },
       { label: "FAQ", href: "#faq" },
     ],
 
     // Why now. Each number was read on the linked page on 2026-12-25; "0" is the reader's own.
     numbers: {
-      eyebrow: "Why now",
       title: ["The feed moved to AI.", "Did you?"],
       items: [
         { n: "200B", t: "views a day on YouTube Shorts.", src: { label: "YouTube, 2026", href: "https://blog.youtube/inside-youtube/the-future-of-youtube-2026/" } },
@@ -74,24 +73,15 @@ export const siteConfig = {
     ],
     reelsSource: "6 of the 15 styles. All made with the pack.",
 
-    // One finished reel, then what it took.
-    realRun: {
-      eyebrow: "See it work",
-      title: ["One line in.", "This came out."],
-      lead: "Three scenes, one joke, nothing filmed and nothing edited.",
-      reel: {
-        video: "/pack/monday.mp4",
-        poster: { src: "/pack/monday.jpg", srcSet: "/pack/monday.webp 540w, /pack/monday-720.webp 720w", width: 540, height: 960 },
-        playLabel: "Play the video · 13 s",
-        label: "An animated video about surviving a monday",
-        title: "Surviving a monday",
-        text: "It has no sound, so you can add a trending one when you post it.",
-      },
+    // The styles, then what the video in the first screen took.
+    gallery: {
+      title: "What you can make.",
+      factsTitle: "What the Monday video took",
       facts: [
-        { k: "You type", t: "1 line." },
-        { k: "You wait", t: "About 3 minutes, on my M5 Mac." },
-        { k: "You get", t: "13 seconds, 1080×1920, no watermark." },
-        { k: "Next video", t: "$0 more. It runs on the Claude plan you already have." },
+        { k: "You type", n: "1 line", t: "Nothing filmed, nothing edited." },
+        { k: "You wait", n: "3 min", t: "About that, on my M5 Mac." },
+        { k: "You get", n: "13 s", t: "1080×1920, no watermark. No sound, so you can add a trending one." },
+        { k: "Next video", n: "$0", t: "It runs on the Claude plan you already have." },
       ],
     },
 
@@ -160,7 +150,6 @@ export const siteConfig = {
     },
 
     final: {
-      eyebrow: "Kaiships Reel Pack",
       title: ["Everyone is digging.", "Get", "the shovel."],
     },
   },

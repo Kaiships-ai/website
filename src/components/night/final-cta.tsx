@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site.config";
 import { FinalBean } from "./bean";
 import { BuyButton } from "./buy-button";
 import s from "./night.module.css";
+import v from "./sales.module.css";
 
 const { studio } = siteConfig;
 const f = studio.final;
@@ -11,7 +12,7 @@ const f = studio.final;
 export function FinalCta() {
   const posters = studio.reels.map((r) => r.poster);
   return (
-    <section className={s.final} aria-labelledby="final-title">
+    <section className={`${s.final} ${v.final}`} aria-labelledby="final-title">
       <div className={s.wall} aria-hidden>
         {Array.from({ length: 24 }, (_, i) => (
           <div key={i}>
@@ -20,10 +21,6 @@ export function FinalCta() {
         ))}
       </div>
       <div className={s.finalIn}>
-        <span className={`${s.eyebrow} ${s.arrive}`}>
-          <i aria-hidden />
-          {f.eyebrow}
-        </span>
         <h2 id="final-title" className={`${s.finalH2} ${s.grad} ${s.arrive}`}>
           <span>{f.title[0]}</span>
           <span>
@@ -31,7 +28,7 @@ export function FinalCta() {
           </span>
         </h2>
         <div className={`${s.ctas} ${s.finalCtas}`}>
-          <BuyButton spot="final" />
+          <BuyButton spot="final" className={v.bigBuy} />
           <FinalBean />
         </div>
         <p className={s.btnNote}>{studio.buyNote}</p>

@@ -75,13 +75,13 @@ export function ReelStrip({ reels, source }: Props) {
     <ul className={s.group} aria-hidden={hidden || undefined}>
       {reels.map((r) => (
         <li key={r.id} className={s.reel}>
-          <Image src={r.poster} alt="" fill sizes="(max-width: 900px) 150px, 220px" />
+          <Image src={r.poster} alt="" fill sizes="(max-width: 900px) 220px, 300px" />
           <video
             data-src={r.video}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             aria-hidden
             tabIndex={-1}
             onPlaying={(e) => (e.currentTarget.dataset.ready = "true")}

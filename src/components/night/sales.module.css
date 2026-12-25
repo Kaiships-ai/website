@@ -473,3 +473,100 @@ a.barBuy {
     gap: 12px;
   }
 }
+
+/* ————— what you can make ————— */
+.gallery li {
+  width: clamp(220px, 22vw, 300px);
+}
+/* What the hero video took: four facts and the button. */
+.took {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px 40px;
+  margin-top: 48px;
+  padding: 36px 40px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--raise);
+  box-shadow: var(--hi);
+}
+.took h3 {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.took dl {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 28px;
+  margin: 0;
+}
+.took dt {
+  color: var(--dim);
+  font-size: 15px;
+}
+.took dd {
+  margin: 0;
+}
+.took b {
+  display: block;
+  font: 800 clamp(36px, 4vw, 52px) / 1.1 var(--display);
+  letter-spacing: -0.035em;
+  color: var(--ink-hi);
+}
+.took dd span {
+  display: block;
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ————— why now, compact ————— */
+ul.nums {
+  margin-top: 32px;
+  gap: 24px 28px;
+}
+ul.nums b {
+  font-size: clamp(44px, 5vw, 64px);
+}
+ul.nums li {
+  padding-top: 16px;
+}
+ul.nums span {
+  margin-top: 6px;
+}
+
+/* ————— last screen ————— */
+section.final {
+  margin-top: 88px;
+  padding-top: 150px;
+  padding-bottom: 150px;
+}
+@media (max-width: 900px) {
+  .took {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 32px;
+    padding: 24px 22px;
+  }
+  .took h3 {
+    font-size: 24px;
+  }
+  .took dl {
+    grid-row: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 18px;
+  }
+  .took a.bigBuy {
+    max-width: none;
+  }
+  section.final {
+    margin-top: 56px;
+    padding-top: 100px;
+    padding-bottom: 110px;
+  }
+}

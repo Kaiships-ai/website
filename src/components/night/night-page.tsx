@@ -2,7 +2,7 @@ import { siteConfig } from "@/lib/site.config";
 import { NightNav } from "./nav";
 import { Hero } from "./hero";
 import { Numbers } from "./numbers";
-import { RealRun } from "./real-run";
+import { Gallery } from "./gallery";
 import { Pricing } from "./pricing";
 import { BeforeYouBuy } from "./before-you-buy";
 import { FinalCta } from "./final-cta";
@@ -22,9 +22,9 @@ export function NightPage() {
       <div className={s.grain} aria-hidden />
       <NightNav name={studio.name} cta={studio.cta} price={studio.price} checkout={studio.checkout} variant="sales" inPageBuy links={studio.nav} />
       <Hero />
-      {/* Why now, then the proof, then the price. */}
+      {/* What it makes, why now, then the price. */}
+      <Gallery />
       <Numbers />
-      <RealRun />
       <Pricing />
       <BeforeYouBuy />
       <FinalCta />
