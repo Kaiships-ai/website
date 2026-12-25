@@ -8,6 +8,10 @@ import { track } from "@/lib/track";
  * Polar copies these query params into the checkout session metadata, so each
  * order shows which reel/email sold it. Stored in sessionStorage so they survive
  * in-site navigation. No visual output.
+ *
+ * It also counts the tap. A checkout link must not carry `data-umami-event`:
+ * Umami then holds the tap until its server answers, so a slow statistics
+ * server keeps a buyer waiting. Sent from here, the event outlives the page.
  */
 const KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
@@ -19,7 +23,7 @@ function read(key: string): string | null {
   }
 }
 
-export function CheckoutUtm() {
+export function CheckoutUtm({ checkout }: { checkout: string }) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     for (const k of KEYS) {
@@ -31,7 +35,8 @@ export function CheckoutUtm() {
       }
     }
 
-    const onClick = (e: Event) => {
+    const onClick = (e: MouseEvent) => {
+      if (e.type === "auxclick" && e.button !== 1) return; // a right-click opens nothing
       const a = (e.target as Element | null)?.closest?.("a[href*='buy.polar.sh']") as HTMLAnchorElement | null;
       if (!a) return;
       const url = new URL(a.href);
@@ -46,6 +51,10 @@ export function CheckoutUtm() {
         if (v) data[k] = v;
       }
       track("checkout_click", data);
+      // Other products' checkout links are not a buy-click of the pack.
+      if (!a.href.startsWith(checkout)) return;
+      const spot = a.dataset.umamiEventSpot;
+      track("buy-click", spot ? { spot } : undefined);
     };
     document.addEventListener("click", onClick, true);
     document.addEventListener("auxclick", onClick, true);
@@ -53,6 +62,6 @@ export function CheckoutUtm() {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("auxclick", onClick, true);
     };
-  }, []);
+  }, [checkout]);
   return null;
 }
