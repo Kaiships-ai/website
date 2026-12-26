@@ -97,7 +97,11 @@ export const siteConfig = {
       plan: "Kaiships Reel Pack",
       plus: "plus your Claude plan",
       // Most visitors are on a phone and the pack runs on a computer.
-      delivery: "You can pay on your phone. Polar emails you the download, to open on your Mac or Linux computer.",
+      delivery: [
+        { icon: "phone", t: "You can pay on your phone" },
+        { icon: "mail", t: "Polar emails you the download" },
+        { icon: "computer", t: "Open it on your Mac or Linux computer" },
+      ],
       refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
         { t: "/reel", d: "1 line in, one 13-second video out" },
