@@ -39,6 +39,8 @@ export const siteConfig = {
     // Under the buttons. The refund always keeps its condition (see the terms).
     buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0video\u00a0in\u00a07\u00a0days?\u00a0Refund.",
     runsOn: "Needs Claude Code · Mac or Linux",
+    // Phones: the first screen shows one style and looks finished; this says there is more below.
+    more: { label: "More styles", href: "#styles" },
     // The video in the first screen: a light, silent copy of monday.mp4.
     hero: {
       video: "/pack/monday-hero.mp4",

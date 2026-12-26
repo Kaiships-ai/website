@@ -42,7 +42,15 @@ export function Hero() {
         <div className={v.buy}>
           <BuyButton spot="hero" className={`${v.bigBuy} ${v.sheen}`} />
           <p>{studio.buyNote}</p>
-          <span className={v.runsOn}>{studio.runsOn}</span>
+          <div className={v.under}>
+            <span className={v.runsOn}>{studio.runsOn}</span>
+            <a className={v.more} href={studio.more.href}>
+              {studio.more.label}
+              <svg viewBox="0 0 14 14" aria-hidden>
+                <path d="M7 2v10M3 8l4 4 4-4" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
