@@ -7,9 +7,9 @@ Kết quả: chờ = chưa trả lời, thích = đã merge, từ chối = đón
 | 2026-12-25 | 1 | Màn hình đầu trên điện thoại: dòng gõ nằm cạnh video, video to hơn, hiện lại nhãn "You get this" | thích (PR #32) |
 | 2026-12-25 | 2 | Dãy kiểu video mở ra ở cảnh rượt đuổi thay cho khung gần như đen | thích (PR #32) |
 | 2026-12-25 | 3 | Dưới nút mua ở thẻ giá: trả tiền trên điện thoại, Polar gửi email, mở trên máy tính (dời từ phần chữ nhỏ) | thích (PR #32) |
-| 2026-12-26 | 1 | Màn hình đầu trên điện thoại: thêm ô "Claude Code makes the video on your own computer" giữa dòng gõ và video | chờ |
-| 2026-12-26 | 2 | Dãy kiểu video trên điện thoại tự chuyển sang kiểu tiếp theo khi hết clip, dừng khi khách vuốt; bấm thẻ bên cạnh để mở | chờ |
-| 2026-12-26 | 3 | Thẻ giá trên điện thoại: "You get" nằm trên nút mua, xếp hai cột, gọn trong một màn hình 390x664 | chờ |
+| 2026-12-26 | 1 | Màn hình đầu trên điện thoại: thêm ô "Claude Code makes the video on your own computer" giữa dòng gõ và video | thích (PR #34) |
+| 2026-12-26 | 2 | Dãy kiểu video trên điện thoại tự chuyển sang kiểu tiếp theo khi hết clip, dừng khi khách vuốt; bấm thẻ bên cạnh để mở | thích (PR #34) |
+| 2026-12-26 | 3 | Thẻ giá trên điện thoại: "You get" nằm trên nút mua, xếp hai cột, gọn trong một màn hình 390x664 | thích (PR #34) |
 
 ## Ghi chú đo
 - 2026-12-25: khi video đầu trang to hơn khoảng 39.000 px², Chrome tính khung hình đầu của video là "largest paint" (~1,4 s), dù ảnh cùng cỡ đã hiện lúc ~0,64 s. Đo bằng tools/lcp.cjs.
