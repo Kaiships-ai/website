@@ -7,8 +7,9 @@ const { studio } = siteConfig;
 const p = studio.pricing;
 
 /*
- * The price against what else it costs to get videos, then one card: $10,
- * the button and the refund beside what is in the pack. Small print after.
+ * One card: $10 against what else it costs to get videos, what is in the pack,
+ * then the button and the refund. Wide screens put the pack beside the other
+ * two. Small print after.
  */
 export function Pricing() {
   return (
@@ -45,9 +46,6 @@ export function Pricing() {
                 </li>
               ))}
             </ul>
-            <BuyButton spot="pricing" className={v.bigBuy} />
-            <p className={v.delivery}>{p.delivery}</p>
-            <p className={v.refund}>{p.refund}</p>
           </div>
           <div className={v.box}>
             <h3>You get</h3>
@@ -59,6 +57,11 @@ export function Pricing() {
                 </li>
               ))}
             </ul>
+          </div>
+          <div className={v.pay}>
+            <BuyButton spot="pricing" className={v.bigBuy} />
+            <p className={v.delivery}>{p.delivery}</p>
+            <p className={v.refund}>{p.refund}</p>
           </div>
         </div>
 
