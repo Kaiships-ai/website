@@ -25,7 +25,7 @@ const [A, B] = process.argv.slice(2);
     const { page } = await open(b, base);
     console.log(n, await page.evaluate(() => {
       const q = (s) => document.querySelector(s).getBoundingClientRect();
-      const btn = q("#pricing [data-buy]"), last = [...document.querySelectorAll("#pricing li")].at(-1).getBoundingClientRect();
+      const btn = q("#pricing [data-buy]"), last = [...document.querySelectorAll("#pricing ul li")].at(-1).getBoundingClientRect();
       return { nameToButtonBottom: Math.round(btn.bottom - q("#pricing h3").top), lastItemBelowButtonTop: Math.round(last.bottom - btn.top), page: document.documentElement.scrollHeight };
     }));
   };

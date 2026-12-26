@@ -1,0 +1,5 @@
+[
+ {"sec":9,"from":"top","to":null,"tap":{"sel":"a[href='#styles']:visible","at":2.5,"side":"new"},"n":"1/3","caption":"Màn hình đầu: thêm \"More styles ↓\",\nbấm là tới ngay các kiểu video"},
+ {"sec":8,"from":"top","to":null,"tap":{"sel":"#top [data-buy]","at":2.5,"side":"both"},"n":"2/3 · trang thanh toán được làm chậm lại để dễ thấy","caption":"Bấm nút mua: nút báo ngay\nlà đang mở trang thanh toán"},
+ {"sec":8,"from":"#pricing h3","to":"#pricing [data-buy]","toBlock":"start","n":"3/3","caption":"Dưới nút mua ở thẻ giá: ba bước có\nhình, thay cho đoạn chữ"}
+]
