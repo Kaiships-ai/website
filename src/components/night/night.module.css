@@ -415,6 +415,34 @@
     background: var(--ghost-hover);
   }
 }
+/* A buy button after the tap, while the checkout loads (checkout-wait.tsx). */
+a.btn[data-opening] {
+  position: relative;
+  color: transparent;
+  transition: transform 160ms var(--ease-out); /* the old words go at once */
+}
+a.btn[data-opening]::after {
+  content: "Opening checkout…";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #160b05;
+  animation: opening 0.9s ease-in-out infinite alternate;
+}
+a.ghost[data-opening]::after {
+  color: var(--ink);
+}
+@keyframes opening {
+  to {
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.btn[data-opening]::after {
+    animation: none;
+  }
+}
 .btnNote {
   color: var(--dim);
   font-size: 16px;
