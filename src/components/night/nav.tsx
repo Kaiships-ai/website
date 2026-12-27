@@ -9,6 +9,8 @@ import v from "./sales.module.css";
 
 type Props = {
   name: string;
+  /** Who sells it, under the name on phones. */
+  by?: string;
   cta: string;
   price: string;
   checkout: string;
@@ -36,7 +38,7 @@ function keepAboveBar(el: Element | null) {
   if (r.bottom > b.top - 8 && r.top < window.innerHeight) window.scrollBy(0, r.bottom - b.top + 16);
 }
 
-export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links = [] }: Props) {
+export function NightNav({ name, by, cta, price, checkout, variant, inPageBuy, links = [] }: Props) {
   const sales = variant === "sales";
   const [solid, setSolid] = useState(false);
   const [alone, setAlone] = useState(!inPageBuy);
@@ -94,10 +96,13 @@ export function NightNav({ name, cta, price, checkout, variant, inPageBuy, links
           Skip to content
         </a>
         <div className={`${s.wrap} ${s.navIn}`}>
-          <a className={s.logo} href={sales ? "#top" : "/"} aria-label={sales ? "Kaiships Reel Pack, back to top" : "Kaiships Reel Pack, home"}>
+          <a className={s.logo} href={sales ? "#top" : "/"} aria-label={sales ? `${name}${by ? ` ${by}` : ""}, back to top` : "Kaiships Reel Pack, home"}>
             <i aria-hidden />
             {/* Terms and Privacy keep the buy button on phones: the name gives way, the dot stays. */}
-            <span className={inPageBuy ? undefined : p.logoName}>{name}</span>
+            <span className={inPageBuy ? undefined : p.logoName}>
+              {name}
+              {by ? <small className={v.by}>{by}</small> : null}
+            </span>
           </a>
           {links.length > 0 ? (
             <nav aria-label="Sections">
