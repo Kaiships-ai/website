@@ -39,6 +39,8 @@ export const siteConfig = {
     // Under the buttons. The refund always keeps its condition (see the terms).
     buyNote: "One payment. Can't\u00a0make\u00a0a\u00a0video\u00a0in\u00a07\u00a0days?\u00a0Refund.",
     runsOn: "Needs Claude Code · Mac or Linux",
+    // Phones: the first screen shows one style and looks finished; this says there is more below.
+    more: { label: "More styles", href: "#styles" },
     // The video in the first screen: a light, silent copy of monday.mp4.
     hero: {
       video: "/pack/monday-hero.mp4",
@@ -95,7 +97,11 @@ export const siteConfig = {
       plan: "Kaiships Reel Pack",
       plus: "plus your Claude plan",
       // Most visitors are on a phone and the pack runs on a computer.
-      delivery: "You can pay on your phone. Polar emails you the download, to open on your Mac or Linux computer.",
+      delivery: [
+        { icon: "phone", t: "You can pay on your phone" },
+        { icon: "mail", t: "Polar emails you the download" },
+        { icon: "computer", t: "Open it on your Mac or Linux computer" },
+      ],
       refund: "Can't make a video on your computer? Message @kaiparker.stories on Instagram within 7 days and you get your money back.",
       gets: [
         { t: "/reel", d: "1 line in, one 13-second video out" },

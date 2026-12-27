@@ -124,6 +124,9 @@ a.bigBuy::after {
   font-size: 13px;
   line-height: 1.5;
 }
+.more {
+  display: none;
+}
 .stage {
   --v: clamp(420px, calc(100svh - 164px), 740px);
   grid-area: stage;
@@ -394,6 +397,43 @@ a.bigBuy::after {
     height: 2px;
     background: var(--or);
   }
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 2px;
+    margin-top: 8px;
+  }
+  .runsOn {
+    margin-top: 0;
+    padding-inline: 9px;
+    white-space: nowrap;
+  }
+  /* A 44px target in the height of the line beside it. */
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    margin: -10px 0;
+    padding: 0 5px;
+    color: var(--ink-hi);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .more svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--or);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: nudge 1.6s var(--ease-out) 1.5s 4;
+  }
   .gotTag {
     display: block;
     left: 14px;
@@ -401,7 +441,24 @@ a.bigBuy::after {
     bottom: auto;
   }
 }
+@keyframes nudge {
+  40% {
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 379.98px) {
+  .runsOn {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .more {
+    font-size: 13px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .more svg {
+    animation: none;
+  }
   a.sheen::before {
     display: none;
   }
@@ -535,15 +592,51 @@ a.barBuy {
 .pay a.bigBuy {
   width: 100%;
 }
+/* What happens after the tap: three steps on one line. */
 .delivery {
-  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--ink-hi);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.3;
+  text-align: center;
+}
+.delivery li {
+  position: relative;
+}
+.delivery svg {
+  display: block;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--field);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The line from one step to the next, in the gap between the circles. */
+.delivery li + li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  right: calc(50% + 28px);
+  width: calc(100% - 44px);
+  height: 2px;
+  background: var(--or);
 }
 .refund {
-  margin-top: 10px;
+  margin-top: 16px;
   color: var(--ink-2);
   font-size: 15px;
   line-height: 1.5;
