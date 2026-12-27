@@ -1,0 +1,5 @@
+[
+ {"sec":9,"from":"#faq details","to":"#faq details:nth-of-type(4)","tap":{"sel":"#faq details:nth-of-type(4) summary","at":2,"side":"both"},"n":"1/3","caption":"Đọc phần hỏi đáp: nút mua\nluôn ở dưới ngón tay"},
+ {"sec":7,"from":"top","to":"#styles ul","mark":"header a[href='#top'] small","n":"2/3","caption":"Thanh trên cùng nói ai bán:\nby @kaiparker.stories"},
+ {"sec":8,"from":"#pricing h2","to":null,"n":"3/3","caption":"Cạnh giá $10: thấy ngay hình\ncác video mà gói này làm ra"}
+]

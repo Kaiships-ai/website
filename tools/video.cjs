@@ -11,6 +11,8 @@ const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a]);
     const pos = (sel, block) => page.evaluate(([sel, block]) => { if (sel === "top") return 0; const r = document.querySelector(sel).getBoundingClientRect(); return Math.max(0, scrollY + (block === "start" ? r.top - 76 : r.top + r.height / 2 - innerHeight / 2 + 10)); }, [sel, block]);
     const from = await pos(s.from, "start"), to = s.to ? await pos(s.to, s.toBlock || "mid") : from;
     await page.evaluate((v) => scrollTo({ top: v, behavior: "instant" }), from); await page.waitForTimeout(1200);
+    // "mark": a selector ringed on the new side, for a change too small to notice by itself.
+    if (s.mark && isNew) await page.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(), d = document.createElement("div"); d.style.cssText = `position:fixed;z-index:9999;left:${r.left - 7}px;top:${r.top - 4}px;width:${r.width + 14}px;height:${r.height + 8}px;border:3px solid #145aff;border-radius:10px;box-sizing:border-box;pointer-events:none`; document.body.append(d); d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 700, fill: "both" }); }, s.mark);
     const cdp = await ctx.newCDPSession(page), frames = [];
     cdp.on("Page.screencastFrame", (e) => { const f = `${dir}/${String(frames.length).padStart(5, "0")}.jpg`; fs.writeFileSync(f, Buffer.from(e.data, "base64")); frames.push([f, e.metadata.timestamp]); cdp.send("Page.screencastFrameAck", { sessionId: e.sessionId }).catch(() => {}); });
     await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 780, maxHeight: 1328 });
