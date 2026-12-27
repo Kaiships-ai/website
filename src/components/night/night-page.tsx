@@ -21,7 +21,7 @@ export function NightPage() {
   return (
     <div className={s.night} data-night="">
       <div className={s.grain} aria-hidden />
-      <NightNav name={studio.name} cta={studio.cta} price={studio.price} checkout={studio.checkout} variant="sales" inPageBuy links={studio.nav} />
+      <NightNav name={studio.name} by={studio.by} cta={studio.cta} price={studio.price} checkout={studio.checkout} variant="sales" inPageBuy links={studio.nav} />
       <Hero />
       {/* What it makes, the price, then why now. */}
       <Gallery />

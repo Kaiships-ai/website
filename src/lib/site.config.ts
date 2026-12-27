@@ -28,6 +28,8 @@ export const siteConfig = {
   // don't add one that was not. (The 3D edition is parked on branch kaiships-studio-2.)
   studio: {
     name: "Kaiships Reel Pack",
+    // Phones: under the name in the top bar. Buyers come from this Instagram account.
+    by: "by @kaiparker.stories",
     price: "$10",
     refundDays: 7,
     checkout: "https://buy.polar.sh/polar_cl_9QCvsYJb2t7qTmFNc3jjPD0Z8x4DEZryDx87O2XjnDw",
