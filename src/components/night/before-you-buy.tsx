@@ -49,7 +49,7 @@ export function BeforeYouBuy() {
                 </p>
               ) : null}
               {"cta" in f ? (
-                <div className={s.faqHelp} data-bar-off="">
+                <div className={s.faqHelp}>
                   <a
                     className={`${s.btn} ${s.ghost} ${s.faqCta}`}
                     href={f.cta.href}

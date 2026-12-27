@@ -624,7 +624,7 @@ a.ghost[data-opening]::after {
   box-shadow: none;
 }
 /* Phones: the buy button lives at the bottom, under the thumb, and only while
-   no other buy button (or the footer, or Bean's FAQ words) is on screen. */
+   no other buy button (or the footer) is on screen. */
 .bar {
   display: none;
 }
