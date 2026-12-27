@@ -10,9 +10,9 @@ Kết quả: chờ = chưa trả lời, thích = đã merge, từ chối = đón
 | 2026-12-26 | 1 | Màn hình đầu trên điện thoại: thêm ô "Claude Code makes the video on your own computer" giữa dòng gõ và video | thích (PR #34) |
 | 2026-12-26 | 2 | Dãy kiểu video trên điện thoại tự chuyển sang kiểu tiếp theo khi hết clip, dừng khi khách vuốt; bấm thẻ bên cạnh để mở | thích (PR #34) |
 | 2026-12-26 | 3 | Thẻ giá trên điện thoại: "You get" nằm trên nút mua, xếp hai cột, gọn trong một màn hình 390x664 | thích (PR #34) |
-| 2026-12-27 | 1 | Màn hình đầu trên điện thoại: thêm đường "More styles ↓" cạnh dòng "Needs Claude Code", bấm là tới dãy kiểu video | chờ |
-| 2026-12-27 | 2 | Bấm nút mua nào thì nút đó báo "Opening checkout…" cho tới khi trang thanh toán hiện ra | chờ |
-| 2026-12-27 | 3 | Dưới nút mua ở thẻ giá: ba bước có hình (trả trên điện thoại, nhận email, mở trên máy tính) thay cho đoạn chữ | chờ |
+| 2026-12-27 | 1 | Màn hình đầu trên điện thoại: thêm đường "More styles ↓" cạnh dòng "Needs Claude Code", bấm là tới dãy kiểu video | thích (PR #35) |
+| 2026-12-27 | 2 | Bấm nút mua nào thì nút đó báo "Opening checkout…" cho tới khi trang thanh toán hiện ra | thích (PR #35) |
+| 2026-12-27 | 3 | Dưới nút mua ở thẻ giá: ba bước có hình (trả trên điện thoại, nhận email, mở trên máy tính) thay cho đoạn chữ | thích (PR #35) |
 
 ## Ghi chú đo
 - 2026-12-25: khi video đầu trang to hơn khoảng 39.000 px², Chrome tính khung hình đầu của video là "largest paint" (~1,4 s), dù ảnh cùng cỡ đã hiện lúc ~0,64 s. Đo bằng tools/lcp.cjs.
