@@ -564,6 +564,9 @@ a.barBuy {
   font-weight: 400;
   white-space: nowrap;
 }
+.fan {
+  display: none;
+}
 .versus {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -723,7 +726,35 @@ a.barBuy {
     border-radius: 26px;
   }
   .offer {
+    position: relative;
     padding: 22px 22px 0;
+  }
+  .fan {
+    /* Whatever the price leaves free on the narrowest phones. */
+    --f: clamp(46px, calc(50vw - 134px), 62px);
+    position: absolute;
+    top: 28px;
+    right: 14px;
+    display: block;
+    width: calc(var(--f) * 1.64 + 14px);
+    height: calc(var(--f) * 1.9);
+  }
+  .fan img {
+    position: absolute;
+    left: calc(50% - var(--f) / 2);
+    top: 6%;
+    width: var(--f);
+    height: auto;
+    border-radius: 9px;
+    box-shadow:
+      0 0 0 2px var(--raise),
+      0 8px 18px -8px var(--shade);
+  }
+  .fan img:nth-child(1) {
+    transform: translateX(-32%) rotate(-10deg);
+  }
+  .fan img:nth-child(2) {
+    transform: translateX(32%) rotate(10deg);
   }
   .pay {
     padding: 0 22px 24px;
@@ -733,6 +764,11 @@ a.barBuy {
   }
   .price b {
     font-size: 92px;
+  }
+  /* Always its own line, so it never runs under the pictures. */
+  .price small {
+    display: block;
+    line-height: 22px;
   }
   .versus {
     gap: 14px;
@@ -771,6 +807,13 @@ a.barBuy {
   .small dd {
     display: inline;
     margin: 0 4px 0 0;
+  }
+}
+
+/* Too narrow for the pictures beside the price. */
+@media (max-width: 349.98px) {
+  .fan {
+    display: none;
   }
 }
 
